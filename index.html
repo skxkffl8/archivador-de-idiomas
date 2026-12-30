@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archivador de idiomas</title>
+<meta name="description" content="Alemán, portugués e italiano desde el español, por niveles de A1 a C2: vocabulario, gramática, frases y ejercicios.">
+<meta name="theme-color" content="#1d3a52"><meta name="apple-mobile-web-app-title" content="Idiomas">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231d3a52' d='M2 7h11l3 4h14v16H2z'/%3E%3Cpath fill='%23fff' d='M6 15h20v8H6z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap">
+<style>
+:root{color-scheme:light dark;--cab:light-dark(#b4b8b6,#0e1011);--fold:light-dark(#d3d6d3,#26292b);--paper:light-dark(#fff,#191b1d);--ink:light-dark(#17191b,#ececea);--mut:light-dark(#53585b,#a5abae);--line:light-dark(#cfd2d1,#383c3f);--acc:light-dark(#1d3a52,#a9c6dc);--on:light-dark(#fff,#10161b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cab);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0;font-weight:650;text-wrap:balance}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:19px}p{margin:0;max-width:68ch}
+a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}[hidden]{display:none!important}
+.btn{min-height:44px;padding:8px 16px;border:1px solid var(--ink);background:none;border-radius:3px;text-decoration:none;display:inline-flex;align-items:center;font-weight:600}
+.btn.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+input{height:44px;font-size:16px;padding:0 12px;border:1px solid var(--mut);border-radius:3px;background:var(--paper);width:100%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header,.file{max-width:1160px;margin-inline:auto;padding-inline:clamp(10px,3vw,32px)}
+header{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;padding-block:20px 18px}
+h1{font-size:clamp(24px,4vw,32px)}#q{width:min(320px,100%)}
+.acc{display:flex;align-items:center;gap:12px;margin-left:auto;font-size:14px}.acc span{color:light-dark(#33383a,#a5abae);line-height:1.3}.acc .btn{flex:none}
+@media(max-width:860px){.acc{margin:0;width:100%;justify-content:space-between;order:3}}@media(max-width:600px){#q{width:100%}}
+.langs{display:flex;gap:4px;padding-left:clamp(0px,2vw,24px)}
+.langs a{flex:0 1 190px;min-height:48px;display:grid;place-items:center;text-decoration:none;font-weight:600;font-size:clamp(15px,4vw,18px);background:color-mix(in srgb,var(--fold) 55%,var(--cab));border-radius:9px 9px 0 0;padding:0 8px}
+.langs a[aria-current]{background:var(--fold)}
+.folder{background:var(--fold);border-radius:6px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 92px;margin-bottom:40px}
+.levels{display:grid;gap:5px;align-content:start;padding-top:26px;order:2}
+.levels a{min-height:66px;padding:8px 12px;text-decoration:none;font-weight:700;font-size:20px;line-height:1.2;background:color-mix(in srgb,var(--paper) 45%,var(--fold));border-radius:0 8px 8px 0}
+.levels small{display:block;font-size:13px;font-weight:400;color:var(--mut)}
+.levels a[aria-current]{background:var(--acc);color:var(--on)}.levels a[aria-current] small{color:inherit}
+.paper{background:var(--paper);border-radius:3px;min-height:70vh;padding:28px clamp(16px,4vw,48px) 36px 76px;position:relative}
+.paper::before{content:"";position:absolute;left:24px;top:60px;bottom:60px;width:20px;background:radial-gradient(circle at 10px 10px,var(--fold) 9.5px,transparent 10px) 0 0/20px 180px repeat-y}
+.top{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:16px}.top span{color:var(--mut)}
+.secs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.secs a{flex:none;min-height:44px;display:flex;align-items:center;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent}
+.secs a[aria-current]{color:var(--ink);font-weight:650;border-color:var(--acc)}
+@media(max-width:760px){.folder{grid-template-columns:minmax(0,1fr);padding:8px}.levels{order:0;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:0 4px}.levels a{border-radius:7px 7px 0 0;text-align:center;padding:8px 0;min-height:52px;font-size:17px}.paper{padding:20px 16px 28px}.paper::before{display:none}.langs{padding-left:0}.langs a{flex:1}}
+</style>
+<header><h1>Archivador de idiomas</h1><div class="acc"><span id="sync" role="status">Guardado solo en este navegador</span><button class="btn" id="cuenta" disabled>Entrar con Google</button></div><input id="q" type="search" placeholder="Buscar en los tres idiomas" aria-label="Buscar en los tres idiomas" autocomplete="off"></header>
+<div class="file"><nav class="langs" id="langs" aria-label="Idiomas"></nav>
+<div class="folder"><nav class="levels" id="levels" aria-label="Niveles"></nav>
+<main class="paper"><div class="top"><h2 id="tt">Cargando…</h2><span id="ts"></span></div><nav class="secs scroll" id="secs" aria-label="Apartados"></nav><div id="body"></div></main></div></div>
+<style>
+.note{font-size:18px;margin-bottom:26px}
+.can{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 36px;margin:14px 0 28px}.can p,.sm{color:var(--mut)}
+dl{margin:12px 0 28px}dl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid var(--line)}dt{font-weight:650}dd{margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.voc{columns:2;column-gap:44px}.grp{break-inside:avoid;margin-bottom:28px}@media(max-width:900px){.voc{columns:1}}
+.grp h3{padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 44px;gap:10px;align-items:center;border-bottom:1px solid var(--line);min-height:44px}
+.w button{border:0;background:none;text-align:left;padding:6px 0;min-height:44px}.say{font-weight:600}.say:hover{text-decoration:underline}
+.w .add{text-align:center;font-size:22px;color:var(--mut)}.w .add.in{color:var(--acc);font-weight:700;font-size:18px}
+.hide .tr{color:transparent;background:var(--fold);border-radius:3px;min-height:26px;cursor:pointer}.hide .tr.see{color:inherit;background:none}
+article{padding:24px 0;border-top:1px solid var(--line)}article:first-child{border:0;padding-top:0}article p{margin-top:8px}
+table{border-collapse:collapse;margin:16px 0 4px;font-size:15px}th,td{padding:8px 18px 8px 0;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}thead th{border-bottom:2px solid var(--ink)}tbody th{position:sticky;left:0;background:var(--paper)}
+.ex{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}.ex button{border:0;background:none;padding:0;text-align:left;font-weight:600;display:block}.ex span{color:var(--mut)}
+.frs{max-width:760px}.frs li{padding:12px 0;border-bottom:1px solid var(--line)}
+ol.quiz{padding:0;margin:18px 0;list-style:none;max-width:720px}.quiz li{padding:18px 0;border-top:1px solid var(--line)}.quiz .o{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.o button{min-height:44px;padding:8px 16px;border:1px solid var(--mut);border-radius:3px;background:none;text-align:left}.o .ok{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:650}.o .no{text-decoration:line-through;color:var(--mut)}.o button:disabled{cursor:default}
+.quiz .why{margin-top:10px;color:var(--mut)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:32px;padding-top:20px;border-top:2px solid var(--ink)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;margin:18px 0 24px;align-items:end}label{font-size:14px;color:var(--mut)}@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:90px minmax(0,1fr)}}
+#msg{position:fixed;left:50%;bottom:24px;translate:-50%;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:3px;max-width:90vw;width:max-content}
+</style>
+<div id="msg" role="status" hidden></div>
+<script>
+// Alemán. v: tema -> "palabra=traducción|..."; g: [título, explicación, tabla, ejemplos]; f: frases; e: [pregunta, "correcta/otras", explicación]
+window.D = window.D || {};
+D.de = {
+A1: {
+nota: "Aprende cada sustantivo con su artículo y su plural desde el primer día: el género no se puede deducir casi nunca y de él depende todo lo demás.",
+examen: "Goethe-Zertifikat A1: Start Deutsch 1",
+pron: [["ch", "Tras a, o, u suena como la j española: *Buch*. Tras e, i y consonante es más suave, casi un soplo: *ich*."], ["ei / ie", "*ei* se lee «ai» (*mein*); *ie* es una i larga (*Liebe*)."], ["eu, äu", "Se leen «oi»: *neu*, *Häuser*."], ["ä, ö, ü", "*ä* es una e abierta. Para *ö* di «e» con los labios en o; para *ü*, «i» con los labios en u."], ["w / v", "*w* suena como la v francesa (*Wasser*); *v* suele sonar f (*Vater*)."], ["z, ß, sch", "*z* es «ts» (*Zeit*); *ß* es una s sorda (*Straße*); *sch* es «sh» (*Schule*). También *st-* y *sp-* iniciales: «sht», «shp»."]],
+v: {
+"Saludos y cortesía": "Hallo=hola|Guten Morgen=buenos días|Guten Tag=buenas (durante el día)|Guten Abend=buenas noches (al llegar)|Gute Nacht=buenas noches (al acostarse)|Tschüss=adiós|Auf Wiedersehen=hasta la vista|bitte=por favor, de nada|danke=gracias|Entschuldigung=perdón",
+"Personas y familia": "der Mann, die Männer=hombre, marido|die Frau, die Frauen=mujer, esposa|das Kind, die Kinder=niño|die Mutter, die Mütter=madre|der Vater, die Väter=padre|die Eltern (pl.)=padres|der Bruder, die Brüder=hermano|die Schwester, die Schwestern=hermana|der Freund, die Freunde=amigo, novio|der Name, die Namen=nombre",
+"Casa y objetos": "das Haus, die Häuser=casa|die Wohnung, die Wohnungen=piso|das Zimmer, die Zimmer=habitación|die Küche, die Küchen=cocina|der Tisch, die Tische=mesa|der Stuhl, die Stühle=silla|das Bett, die Betten=cama|die Tür, die Türen=puerta|der Schlüssel, die Schlüssel=llave|das Buch, die Bücher=libro",
+"Comida y bebida": "das Brot, die Brote=pan|das Wasser=agua|der Kaffee=café|die Milch=leche|der Apfel, die Äpfel=manzana|das Fleisch=carne|der Fisch, die Fische=pescado|das Gemüse=verdura|das Ei, die Eier=huevo|der Käse=queso",
+"Verbos básicos": "sein=ser, estar|haben=tener|werden=llegar a ser|gehen=ir (a pie)|kommen=venir|machen=hacer|sprechen=hablar|essen=comer|trinken=beber|wohnen=vivir, residir|arbeiten=trabajar|schlafen=dormir",
+"Números y tiempo": "eins, zwei, drei=uno, dos, tres|vier, fünf, sechs=cuatro, cinco, seis|sieben, acht, neun, zehn=siete, ocho, nueve, diez|einundzwanzig=veintiuno|hundert=cien|heute=hoy|morgen=mañana|gestern=ayer|die Woche, die Wochen=semana|der Monat, die Monate=mes|das Jahr, die Jahre=año|jetzt=ahora"
+},
+g: [
+["Géneros y artículos", "Hay tres géneros: masculino, femenino y neutro. El plural usa un solo artículo para todos. *kein* niega sustantivos y se declina como *ein*. Todos los sustantivos se escriben con mayúscula.", "|Masc.|Fem.|Neutro|Plural\nel / la|der|die|das|die\nun / una|ein|eine|ein|–\nningún|kein|keine|kein|keine", "Das ist ein Tisch.=Esto es una mesa.|Ich habe keine Zeit.=No tengo tiempo."],
+["Presente", "A la raíz se le añaden *-e, -st, -t, -en, -t, -en*. Algunos verbos cambian la vocal en *du* y *er/sie/es*: *sprechen → du sprichst*, *schlafen → er schläft*.", "|sein|haben|wohnen\nich|bin|habe|wohne\ndu|bist|hast|wohnst\ner/sie/es|ist|hat|wohnt\nwir|sind|haben|wohnen\nihr|seid|habt|wohnt\nsie/Sie|sind|haben|wohnen", "Ich wohne in Seoul.=Vivo en Seúl.|Sprichst du Deutsch?=¿Hablas alemán?"],
+["El verbo, en segunda posición", "En la frase enunciativa el verbo conjugado es siempre el segundo elemento. Si empiezas por el tiempo o el lugar, el sujeto pasa detrás del verbo. En las preguntas de sí o no, el verbo va primero.", "", "Heute arbeite ich nicht.=Hoy no trabajo.|Wo wohnst du?=¿Dónde vives?|Kommst du morgen?=¿Vienes mañana?"],
+["Nominativo y acusativo", "El sujeto va en nominativo y el objeto directo en acusativo. En este nivel lo importante es que solo cambia el masculino: *der → den*, *ein → einen*.", "", "Der Kaffee ist gut.=El café está bueno.|Ich trinke den Kaffee.=Me bebo el café.|Ich habe einen Bruder.=Tengo un hermano."],
+["Verbos modales y separables", "El modal ocupa la segunda posición y el infinitivo va al final. En los verbos separables, el prefijo se va al final de la frase.", "|können|müssen|wollen|möchte\nich|kann|muss|will|möchte\ndu|kannst|musst|willst|möchtest\ner/sie|kann|muss|will|möchte\nwir|können|müssen|wollen|möchten", "Ich kann gut kochen.=Sé cocinar bien.|Ich stehe um sieben Uhr auf.=Me levanto a las siete."],
+["Negar: nicht o kein", "*kein* niega un sustantivo sin artículo o con *ein*. *nicht* niega todo lo demás: verbos, adjetivos, nombres con *der/die/das*.", "", "Das ist kein Problem.=No es ningún problema.|Das ist nicht teuer.=No es caro."]
+],
+f: "Wie heißen Sie?=¿Cómo se llama usted?|Ich heiße Ana und komme aus Spanien.=Me llamo Ana y soy de España.|Wie geht es dir?=¿Cómo estás?|Ich verstehe das nicht.=No lo entiendo.|Können Sie das bitte wiederholen?=¿Puede repetirlo, por favor?|Was kostet das?=¿Cuánto cuesta?|Ich hätte gern einen Kaffee.=Quisiera un café.|Wo ist die Toilette?=¿Dónde está el baño?",
+e: [["Ich ___ aus Spanien.", "komme/kommst/kommt", "Con ich la terminación es -e."], ["Ich habe ___ Bruder.", "einen/ein/eine", "Bruder es masculino y va en acusativo: einen."], ["Heute ___ nach Hause.", "gehe ich/ich gehe/gehen ich", "El verbo ocupa siempre la segunda posición."], ["Das ist ___ Problem.", "kein/nicht/keine", "Se niega un sustantivo neutro: kein."], ["Sie (ella) ___ gut Deutsch.", "spricht/sprecht/sprichst", "sprechen cambia e por i: er/sie spricht."], ["Ich stehe um sechs Uhr ___.", "auf/an/aus", "aufstehen es separable: el prefijo va al final."]]
+},
+A2: {
+nota: "El dativo y el Perfekt son las dos piezas de este nivel. Con ellas ya puedes contar lo que hiciste ayer y decir dónde y con quién.",
+examen: "Goethe-Zertifikat A2",
+v: {
+"Viajes y ciudad": "der Bahnhof, die Bahnhöfe=estación de tren|der Zug, die Züge=tren|das Flugzeug, die Flugzeuge=avión|die Fahrkarte, die Fahrkarten=billete|die Haltestelle, die Haltestellen=parada|der Koffer, die Koffer=maleta|die Kreuzung, die Kreuzungen=cruce|geradeaus=todo recto|links=a la izquierda|rechts=a la derecha|umsteigen=hacer transbordo",
+"Cuerpo y salud": "der Kopf, die Köpfe=cabeza|der Bauch, die Bäuche=barriga|der Rücken, die Rücken=espalda|der Zahn, die Zähne=diente|der Arzt, die Ärzte=médico|die Apotheke, die Apotheken=farmacia|das Fieber=fiebre|die Erkältung, die Erkältungen=resfriado|wehtun=doler|gesund=sano|krank=enfermo",
+"Trabajo y estudios": "der Beruf, die Berufe=profesión|die Stelle, die Stellen=puesto|der Kollege, die Kollegen=compañero de trabajo|der Chef, die Chefs=jefe|das Büro, die Büros=oficina|die Prüfung, die Prüfungen=examen|die Ausbildung, die Ausbildungen=formación profesional|verdienen=ganar (dinero)|lernen=aprender, estudiar|der Feierabend=fin de la jornada",
+"Compras y ropa": "das Geschäft, die Geschäfte=tienda|die Kleidung=ropa|die Hose, die Hosen=pantalón|das Hemd, die Hemden=camisa|der Schuh, die Schuhe=zapato|die Größe, die Größen=talla|anprobieren=probarse|bezahlen=pagar|günstig=barato, bien de precio|teuer=caro|die Rechnung, die Rechnungen=cuenta, factura",
+"Tiempo y naturaleza": "das Wetter=tiempo (clima)|die Sonne=sol|der Regen=lluvia|der Schnee=nieve|der Wind=viento|kalt=frío|warm=cálido|der Berg, die Berge=montaña|das Meer, die Meere=mar|der Wald, die Wälder=bosque"
+},
+g: [
+["Dativo", "Marca el objeto indirecto (a quién) y sigue siempre a *aus, bei, mit, nach, seit, von, zu*. En plural el sustantivo añade *-n* si no la tiene ya.", "|Masc.|Fem.|Neutro|Plural\nNominativo|der|die|das|die\nAcusativo|den|die|das|die\nDativo|dem|der|dem|den + -n", "Ich fahre mit dem Zug.=Voy en tren.|Ich helfe meiner Mutter.=Ayudo a mi madre."],
+["Perfekt", "Es el pasado de la conversación: *haben* o *sein* + participio al final. *sein* se usa con verbos de movimiento de un sitio a otro y de cambio de estado, y con *sein* y *bleiben*. Los verbos en *-ieren* y los de prefijo inseparable no llevan *ge-*.", "Tipo|Infinitivo|Participio\nRegular|machen|gemacht\nIrregular|schreiben|geschrieben\nSeparable|einkaufen|eingekauft\nInseparable|besuchen|besucht\n-ieren|studieren|studiert", "Ich habe gestern viel gearbeitet.=Ayer trabajé mucho.|Wir sind nach Berlin gefahren.=Fuimos a Berlín."],
+["Preposiciones de doble caso", "*an, auf, hinter, in, neben, über, unter, vor, zwischen* rigen acusativo si hay dirección (*wohin?*) y dativo si hay ubicación (*wo?*).", "", "Ich gehe in die Küche.=Voy a la cocina.|Ich bin in der Küche.=Estoy en la cocina."],
+["Pronombres personales", "Los tres casos, uno al lado de otro.", "Nom.|Acus.|Dat.\nich|mich|mir\ndu|dich|dir\ner|ihn|ihm\nsie|sie|ihr\nes|es|ihm\nwir|uns|uns\nihr|euch|euch\nsie/Sie|sie/Sie|ihnen/Ihnen", "Kannst du mir helfen?=¿Me puedes ayudar?|Ich rufe dich an.=Te llamo."],
+["Subordinadas con weil, dass y wenn", "En la subordinada el verbo conjugado se va al final. Si la subordinada abre la frase, la principal empieza por el verbo.", "", "Ich bleibe zu Hause, weil ich krank bin.=Me quedo en casa porque estoy enferma.|Wenn es regnet, nehme ich den Bus.=Si llueve, cojo el autobús."],
+["Comparar", "Comparativo: *-er* + *als*. Superlativo: *am … -sten*. Muchos adjetivos cortos añaden diéresis: *groß, größer*. Irregulares: *gut, besser, am besten*; *viel, mehr, am meisten*; *gern, lieber, am liebsten*.", "", "Der Zug ist schneller als der Bus.=El tren es más rápido que el autobús.|Ich trinke am liebsten Tee.=Lo que más me gusta beber es té."]
+],
+f: "Ich möchte einen Termin vereinbaren.=Quisiera concertar una cita.|Mir tut der Kopf weh.=Me duele la cabeza.|Wie komme ich zum Bahnhof?=¿Cómo llego a la estación?|Kann ich das anprobieren?=¿Me lo puedo probar?|Was hast du am Wochenende gemacht?=¿Qué hiciste el fin de semana?|Das gefällt mir sehr.=Me gusta mucho.|Hast du Lust, ins Kino zu gehen?=¿Te apetece ir al cine?",
+e: [["Ich fahre mit ___ Bus.", "dem/den/der", "mit rige siempre dativo: der Bus → dem Bus."], ["Wir ___ gestern ins Kino gegangen.", "sind/haben/werden", "gehen es movimiento: Perfekt con sein."], ["Das Buch liegt auf ___ Tisch.", "dem/den/der", "Ubicación (wo?): dativo."], ["Ich bleibe hier, weil ich müde ___.", "bin/ist/sein", "El verbo conjugado al final, concordando con ich."], ["Berlin ist größer ___ Bonn.", "als/wie/dann", "Comparativo de desigualdad: als."], ["Ich habe das Museum ___.", "besucht/gebesucht/besuchen", "be- es inseparable: sin ge-."]]
+},
+B1: {
+nota: "En B1 dejas de pegar frases sueltas y empiezas a enlazarlas. Practica las relativas y los conectores escribiendo un párrafo al día.",
+examen: "Goethe-Zertifikat B1",
+v: {
+"Opinión y debate": "die Meinung, die Meinungen=opinión|meiner Meinung nach=en mi opinión|der Vorteil, die Vorteile=ventaja|der Nachteil, die Nachteile=desventaja|zustimmen (+ dat.)=estar de acuerdo|ablehnen=rechazar|überzeugen=convencer|der Grund, die Gründe=motivo|einerseits … andererseits=por un lado … por otro|das Beispiel, die Beispiele=ejemplo",
+"Emociones y relaciones": "das Gefühl, die Gefühle=sentimiento|sich freuen über (+ ac.)=alegrarse de|sich ärgern über (+ ac.)=enfadarse por|sich verlieben in (+ ac.)=enamorarse de|streiten=discutir|vertrauen (+ dat.)=confiar en|enttäuscht=decepcionado|stolz auf (+ ac.)=orgulloso de|eifersüchtig=celoso|die Beziehung, die Beziehungen=relación",
+"Medios y tecnología": "die Nachricht, die Nachrichten=noticia, mensaje|die Zeitung, die Zeitungen=periódico|der Bildschirm, die Bildschirme=pantalla|herunterladen=descargar|speichern=guardar (datos)|das Netz, die Netze=red|die Werbung=publicidad|die Sendung, die Sendungen=programa, emisión|veröffentlichen=publicar",
+"Vivienda y trámites": "die Miete, die Mieten=alquiler|der Vermieter, die Vermieter=casero|der Vertrag, die Verträge=contrato|kündigen=rescindir, dimitir|der Antrag, die Anträge=solicitud|die Behörde, die Behörden=organismo oficial|ausfüllen=rellenar|unterschreiben=firmar|die Versicherung, die Versicherungen=seguro|die Frist, die Fristen=plazo"
+},
+g: [
+["Declinación del adjetivo", "Detrás de *der/die/das* solo hay dos terminaciones: *-e* o *-en*. Detrás de *ein/kein/mein*, el adjetivo muestra el género donde el artículo no lo hace: *ein guter Mann*, *ein gutes Kind*.", "Tras der/die/das|Masc.|Fem.|Neutro|Plural\nNom.|-e|-e|-e|-en\nAcus.|-en|-e|-e|-en\nDat.|-en|-en|-en|-en\nGen.|-en|-en|-en|-en", "Der neue Kollege ist nett.=El nuevo compañero es simpático.|Ich suche eine kleine Wohnung.=Busco un piso pequeño."],
+["Präteritum", "Es el pasado de la escritura. En la conversación se usa sobre todo con *sein*, *haben* y los modales.", "|sein|haben|können|machen|gehen\nich|war|hatte|konnte|machte|ging\ndu|warst|hattest|konntest|machtest|gingst\ner/sie|war|hatte|konnte|machte|ging\nwir|waren|hatten|konnten|machten|gingen", "Ich war gestern müde.=Ayer estaba cansada.|Er konnte nicht kommen.=No pudo venir."],
+["Oraciones de relativo", "El pronombre relativo toma el género del antecedente y el caso de su función en la subordinada. El verbo va al final y siempre hay coma.", "|Masc.|Fem.|Neutro|Plural\nNom.|der|die|das|die\nAcus.|den|die|das|die\nDat.|dem|der|dem|denen\nGen.|dessen|deren|dessen|deren", "Der Mann, der dort steht, ist mein Chef.=El hombre que está allí es mi jefe.|Die Frau, mit der ich spreche, ist Ärztin.=La mujer con la que hablo es médica."],
+["Konjunktiv II para cortesía y deseos", "*würde* + infinitivo sirve para casi todo. *sein, haben* y los modales tienen forma propia: *wäre, hätte, könnte, müsste*.", "", "Ich würde gern mehr reisen.=Me gustaría viajar más.|Wenn ich Zeit hätte, käme ich mit.=Si tuviera tiempo, os acompañaría."],
+["Infinitivo con zu y finalidad", "*um … zu* expresa finalidad con el mismo sujeto. Si el sujeto cambia se usa *damit*.", "", "Ich lerne Deutsch, um in Berlin zu arbeiten.=Aprendo alemán para trabajar en Berlín.|Ich spreche langsam, damit du mich verstehst.=Hablo despacio para que me entiendas."],
+["Pasiva de proceso", "*werden* + participio. El agente se introduce con *von*.", "", "Das Haus wird gebaut.=La casa se está construyendo.|Der Brief wurde gestern geschickt.=La carta fue enviada ayer."],
+["als, wenn, während, obwohl", "*als*: un momento único del pasado. *wenn*: presente, futuro o algo repetido. *während*: mientras. *obwohl*: aunque.", "", "Als ich ein Kind war, wohnte ich am Meer.=Cuando era niña vivía junto al mar.|Obwohl es regnet, gehen wir spazieren.=Aunque llueve, vamos a pasear."]
+],
+f: "Ich bin der Meinung, dass …=Opino que…|Da hast du recht.=Ahí tienes razón.|Das kommt darauf an.=Depende.|Ich freue mich auf das Wochenende.=Tengo ganas de que llegue el fin de semana.|Könnten Sie mir bitte sagen, wo …?=¿Podría decirme dónde…?|Es tut mir leid, dass ich zu spät komme.=Siento llegar tarde.|Ich drücke dir die Daumen.=Cruzo los dedos por ti.",
+e: [["Der Mann, ___ ich gesehen habe, ist Arzt.", "den/der/dem", "Es objeto directo de sehen: acusativo masculino."], ["___ ich jung war, lebte ich in Köln.", "Als/Wenn/Wann", "Etapa única del pasado: als."], ["Ich spare Geld, ___ zu reisen.", "um/damit/für", "Finalidad con el mismo sujeto: um … zu."], ["Wenn ich reich ___, würde ich reisen.", "wäre/bin/war", "Condición irreal: Konjunktiv II."], ["Das Auto ___ gerade repariert.", "wird/ist/hat", "Pasiva de proceso: werden + participio."], ["Ich wohne in einem ___ Haus.", "alten/altes/alter", "Dativo tras einem: -en."]]
+},
+B2: {
+nota: "Ahora importa la precisión: verbos con su preposición, registro escrito y matices entre modales. Lee prensa y anota combinaciones completas, no palabras sueltas.",
+examen: "Goethe-Zertifikat B2, TestDaF (B2–C1)",
+v: {
+"Sociedad y política": "die Gesellschaft, die Gesellschaften=sociedad|die Regierung, die Regierungen=gobierno|die Wahl, die Wahlen=elección|das Gesetz, die Gesetze=ley|die Gleichberechtigung=igualdad de derechos|der Bürger, die Bürger=ciudadano|die Herausforderung, die Herausforderungen=desafío|fordern=exigir|fördern=fomentar|sich beteiligen an (+ dat.)=participar en",
+"Economía y empresa": "das Unternehmen, die Unternehmen=empresa|der Umsatz, die Umsätze=facturación|die Nachfrage=demanda|das Angebot, die Angebote=oferta|der Verbraucher, die Verbraucher=consumidor|die Verhandlung, die Verhandlungen=negociación|entwickeln=desarrollar|steigern=aumentar (algo)|sinken=bajar|zuständig für (+ ac.)=responsable de",
+"Medio ambiente y ciencia": "die Umwelt=medio ambiente|der Klimawandel=cambio climático|die Verschmutzung=contaminación|der Müll=basura|erneuerbare Energien (pl.)=energías renovables|die Forschung, die Forschungen=investigación|die Ursache, die Ursachen=causa|die Auswirkung, die Auswirkungen=repercusión|vermeiden=evitar|nachhaltig=sostenible"
+},
+g: [
+["Konjunktiv II de pasado", "*hätte* o *wäre* + participio. Con un modal aparecen dos infinitivos al final: *hätte … machen sollen*.", "", "Wenn ich das gewusst hätte, wäre ich gekommen.=Si lo hubiera sabido, habría venido.|Du hättest mich anrufen sollen.=Deberías haberme llamado."],
+["Genitivo y sus preposiciones", "Indica posesión y sigue a *wegen, trotz, während, statt, aufgrund, innerhalb*. Masculino y neutro añaden *-s* o *-es* al sustantivo.", "|Masc.|Fem.|Neutro|Plural\nel/la|des … -(e)s|der|des … -(e)s|der\nun/una|eines … -(e)s|einer|eines … -(e)s|–", "Trotz des Regens gingen wir aus.=A pesar de la lluvia salimos.|die Meinung der Lehrerin=la opinión de la profesora"],
+["Verbos con preposición y da-/wo-", "Cada verbo pide su preposición y su caso. Si hablas de cosas, no de personas, usa *da(r)-* para retomar y *wo(r)-* para preguntar.", "Verbo|Caso|Significado\nwarten auf|acus.|esperar\ndenken an|acus.|pensar en\nabhängen von|dat.|depender de\nsich interessieren für|acus.|interesarse por\nteilnehmen an|dat.|participar en", "Worauf wartest du?=¿A qué esperas?|Ich denke oft daran.=Pienso a menudo en ello."],
+["Pasiva con modales y pasiva de estado", "Modal + participio + *werden*. La pasiva de estado, con *sein*, describe el resultado y no el proceso.", "", "Das muss sofort erledigt werden.=Esto debe resolverse enseguida.|Das Fenster ist geöffnet.=La ventana está abierta."],
+["Conectores dobles", "*je … desto* (cuanto más… más), *sowohl … als auch* (tanto… como), *weder … noch* (ni… ni), *zwar … aber* (si bien… pero), *entweder … oder* (o… o). Tras *je* el verbo va al final; tras *desto* + comparativo va el verbo.", "", "Je mehr ich lese, desto mehr verstehe ich.=Cuanto más leo, más entiendo.|Er spricht weder Englisch noch Französisch.=No habla ni inglés ni francés."],
+["Participios como adjetivos", "Partizip I (*infinitivo + d*) es activo y simultáneo; Partizip II, pasivo o terminado. Se declinan como cualquier adjetivo.", "", "die steigenden Preise=los precios en aumento|das reparierte Auto=el coche reparado"]
+],
+f: "Im Großen und Ganzen bin ich einverstanden.=En líneas generales estoy de acuerdo.|Ich möchte darauf hinweisen, dass …=Quisiera señalar que…|Das spielt keine Rolle.=Eso no importa.|Hiermit bewerbe ich mich um die Stelle als …=Por la presente me presento al puesto de…|Mit freundlichen Grüßen=Atentamente|Ich habe die Nase voll.=Estoy hasta las narices.|Das ist nicht mein Bier.=No es asunto mío.",
+e: [["Trotz ___ Wetters gingen wir spazieren.", "des schlechten/dem schlechte/das schlechte", "trotz rige genitivo: des schlechten Wetters."], ["Ich interessiere mich ___ Kunst.", "für/an/über", "sich interessieren für + acusativo."], ["Wenn du gefragt hättest, ___ ich dir geholfen.", "hätte/wäre/würde", "helfen forma sus tiempos compuestos con haben."], ["___ wartest du? – Auf den Bus.", "Worauf/Wofür/Woran", "warten auf → worauf."], ["Je länger ich warte, ___ nervöser werde ich.", "desto/als/dann", "La pareja es je … desto."], ["Die Arbeit muss heute ___ werden.", "gemacht/machen/machend", "Pasiva con modal: participio + werden."]]
+},
+C1: {
+nota: "El salto a C1 es de estilo: frases nominales, estilo indirecto y modales con valor subjetivo. Escribe textos largos y reescríbelos en registro formal.",
+examen: "Goethe-Zertifikat C1, telc Deutsch C1",
+v: {
+"Lenguaje académico": "die Erkenntnis, die Erkenntnisse=conclusión, hallazgo|der Ansatz, die Ansätze=enfoque|die These, die Thesen=tesis|erörtern=debatir, examinar|belegen=documentar, demostrar|widerlegen=refutar|voraussetzen=presuponer|hervorheben=destacar|umstritten=controvertido|maßgeblich=determinante",
+"Combinaciones verbo-nominales": "in Frage stellen=poner en duda|zur Verfügung stehen=estar a disposición|in Betracht ziehen=tener en cuenta|eine Entscheidung treffen=tomar una decisión|Rücksicht nehmen auf (+ ac.)=tener consideración con|zum Ausdruck bringen=expresar|in Anspruch nehmen=hacer uso de|Kritik üben an (+ dat.)=criticar",
+"Matices de carácter": "gelassen=sereno|eigensinnig=testarudo|zuverlässig=fiable|leichtsinnig=imprudente|großzügig=generoso|aufrichtig=sincero|hinterhältig=taimado|einfühlsam=empático|zurückhaltend=reservado"
+},
+g: [
+["Estilo indirecto: Konjunktiv I", "La prensa lo usa para citar sin comprometerse. Se forma con la raíz del infinitivo: *er habe, er könne, er komme*; *sein* da *er sei, sie seien*. Si coincide con el indicativo, se pasa a Konjunktiv II.", "|sein|haben|kommen\ner/sie/es|sei|habe|komme\nsie (pl.)|seien|hätten|kämen", "Der Minister sagte, er sei zufrieden.=El ministro dijo que estaba satisfecho.|Sie behauptet, sie habe nichts gewusst.=Afirma que no sabía nada."],
+["Modales con valor subjetivo", "*müssen*: casi certeza. *dürfte*: probabilidad. *könnte*: posibilidad. *sollen*: dicen que. *wollen*: él afirma de sí mismo.", "", "Er soll sehr reich sein.=Dicen que es muy rico.|Sie will nichts gesehen haben.=Ella asegura no haber visto nada.|Er muss krank gewesen sein.=Debió de estar enfermo."],
+["Estilo nominal", "El texto formal convierte subordinadas en sustantivos con preposición: *weil es regnete → wegen des Regens*; *nachdem er angekommen war → nach seiner Ankunft*.", "Verbal|Nominal\nweil|wegen + gen.\nobwohl|trotz + gen.\nwenn|bei + dat.\num … zu|zu + dat.\nnachdem|nach + dat.", "Bei schlechtem Wetter fällt das Konzert aus.=En caso de mal tiempo se cancela el concierto."],
+["Atributos extendidos", "Entre el artículo y el sustantivo puede caber una frase entera con participio. Para entenderla, salta primero al sustantivo.", "", "die von der Firma entwickelte Methode=el método desarrollado por la empresa|ein leicht zu lösendes Problem=un problema fácil de resolver"],
+["Alternativas a la pasiva", "*sich lassen* + infinitivo, *sein zu* + infinitivo y los adjetivos en *-bar* expresan posibilidad u obligación sin usar *werden*.", "", "Das lässt sich leicht erklären.=Eso se explica fácilmente.|Die Regeln sind zu beachten.=Las normas deben respetarse.|Das ist machbar.=Es factible."]
+],
+f: "Es lässt sich nicht leugnen, dass …=No se puede negar que…|Darüber lässt sich streiten.=Eso es discutible.|Ich gehe davon aus, dass …=Doy por hecho que…|Das steht außer Frage.=Está fuera de toda duda.|Er hat den Faden verloren.=Ha perdido el hilo.|Jemandem reinen Wein einschenken=Decirle a alguien la verdad sin rodeos",
+e: [["Der Sprecher sagte, der Plan ___ gut.", "sei/ist gewesen/seien", "Estilo indirecto en singular: sei."], ["Er ___ früher Schauspieler gewesen sein. (dicen que)", "soll/will/darf", "Rumor de terceros: sollen."], ["Man sollte alle Optionen in Betracht ___.", "ziehen/nehmen/stellen", "La combinación fija es in Betracht ziehen."], ["Das Problem ___ sich leicht lösen.", "lässt/wird/ist", "sich lassen + infinitivo equivale a poder ser."], ["die gestern ___ Entscheidung", "getroffene/treffende/getroffen", "Participio II declinado delante del sustantivo."]]
+},
+C2: {
+nota: "En C2 se trabaja el oído: ironía, partículas, registros y dobles sentidos. Lee literatura, escucha tertulias y pregúntate por qué se eligió esa palabra y no otra.",
+examen: "Goethe-Zertifikat C2: Großes Deutsches Sprachdiplom",
+v: {
+"Registro culto": "die Diskrepanz, die Diskrepanzen=discrepancia|der Inbegriff=la encarnación, el paradigma|hinfällig=caduco, sin validez|obsolet=obsoleto|unabdingbar=imprescindible|etwas untermauern=respaldar, cimentar algo|jemandem etwas unterstellen=imputar algo a alguien|gleichwohl=no obstante",
+"Palabras difíciles de traducir": "die Schadenfreude=placer por el mal ajeno|das Fernweh=nostalgia de lugares lejanos|die Geborgenheit=sensación de amparo|der Weltschmerz=dolor por el estado del mundo|das Fingerspitzengefühl=tacto, sensibilidad|der Zeitgeist=espíritu de la época|die Torschlusspanik=miedo a que se acabe el tiempo",
+"Modismos": "ins Fettnäpfchen treten=meter la pata|auf dem Holzweg sein=estar muy equivocado|die Katze im Sack kaufen=comprar a ciegas|zwei Fliegen mit einer Klappe schlagen=matar dos pájaros de un tiro|den Nagel auf den Kopf treffen=dar en el clavo|um den heißen Brei herumreden=andarse por las ramas|Tomaten auf den Augen haben=no ver lo evidente"
+},
+g: [
+["Partículas modales", "No se traducen, tiñen la frase. Van tras el verbo y los pronombres.", "Partícula|Matiz|Ejemplo\ndoch|recordatorio, insistencia|Komm doch mit!\nja|algo ya sabido, sorpresa|Das ist ja toll!\nmal|suaviza|Schau mal.\neben / halt|resignación|Das ist halt so.\nwohl|suposición|Er ist wohl krank.\neigentlich|cambio de tema|Was machst du eigentlich?", "Das weißt du doch!=¡Pero si ya lo sabes!"],
+["Inversión condicional", "En lengua escrita se omite *wenn* y el verbo abre la frase.", "", "Sollten Sie Fragen haben, rufen Sie uns an.=Si tuviera alguna pregunta, llámenos.|Hätte ich das geahnt!=¡Si lo hubiera sospechado!"],
+["Subordinadas de comparación irreal", "*als ob* + verbo al final, o *als* + verbo inmediatamente después. Van en Konjunktiv II y, en registro culto, también en Konjunktiv I.", "", "Er tut so, als ob er nichts wüsste.=Hace como si no supiera nada.|Er tut so, als wüsste er nichts.=Hace como si no supiera nada."],
+["Conectores cultos", "*sofern* (siempre que), *zumal* (tanto más cuanto que), *indem* (mediante, al), *es sei denn* (a no ser que), *geschweige denn* (y mucho menos), *insofern als* (en la medida en que).", "", "Er kann kaum gehen, geschweige denn laufen.=Apenas puede andar, y mucho menos correr.|Ich komme, es sei denn, es regnet.=Iré, a no ser que llueva."],
+["Orden para dar énfasis", "La primera posición admite casi cualquier elemento. Ponerlo ahí lo contrasta; llevarlo tras el verbo final lo deja caer como añadido.", "", "Gelesen habe ich das Buch, verstanden nicht.=Leer el libro, lo he leído; entenderlo, no."]
+],
+f: "Wie dem auch sei=Sea como fuere|Das sei dahingestellt.=Dejémoslo en suspenso.|Dem ist nichts hinzuzufügen.=No hay nada que añadir.|Das ist Jacke wie Hose.=Da lo mismo.|Da liegt der Hund begraben.=Ahí está el quid de la cuestión.|Wer A sagt, muss auch B sagen.=Quien empieza algo debe llevarlo hasta el final.",
+e: [["Er tut so, als ___ er mich nicht.", "kenne/kennen/gekannt", "Tras als solo, el verbo va justo detrás y en subjuntivo."], ["___ Sie Hilfe brauchen, melden Sie sich.", "Sollten/Wollten/Hätten", "Condicional sin wenn: Sollten Sie …"], ["Er spricht kaum Englisch, ___ Chinesisch.", "geschweige denn/es sei denn/zumal", "Y mucho menos: geschweige denn."], ["Mit deiner Vermutung bist du auf dem ___.", "Holzweg/Fettnäpfchen/Brei", "auf dem Holzweg sein: ir muy desencaminado."], ["«Das ist ___ so, da kann man nichts machen.»", "halt/denn/mal", "halt expresa resignación."]]
+}
+};
+</script>
+<script>
+// Portugués europeo, con notas de Brasil. Mismo formato que de.js
+window.D = window.D || {};
+D.pt = {
+A1: {
+nota: "Leer te resultará fácil desde el primer día; entenderlo hablado, no tanto. Dedica al oído el doble de tiempo que a la gramática.",
+examen: "CAPLE: ACESSO (A1)",
+pron: [["ão, õe", "Diptongos nasales, el aire sale por la nariz: *pão*, *não*, *lições*."], ["lh / nh", "*lh* como la ll tradicional (*filho*); *nh* como ñ (*vinho*)."], ["Vocales átonas", "En Portugal casi desaparecen: *telefone* suena «tlfón». En Brasil se pronuncian mucho más claras."], ["s", "Entre vocales es sonora, como un zumbido (*casa*). A final de palabra, en Portugal, suena «sh»: *dois*."], ["ç, ch, j, x", "*ç* es una s; *ch* suena «sh» (*chave*); *j* como la francesa (*janela*); *x* suele sonar «sh» (*peixe*)."], ["r", "Al inicio y doble es gutural (*rua*, *carro*). Entre vocales, como en español (*caro*)."], ["é / ê, ó / ô", "El acento agudo abre la vocal y el circunflejo la cierra: *avó* es la abuela, *avô* el abuelo."]],
+v: {
+"Saludos y cortesía": "olá=hola|bom dia=buenos días|boa tarde=buenas tardes|boa noite=buenas noches|até logo=hasta luego|adeus=adiós|por favor=por favor|obrigado, obrigada=gracias (dicho por él, por ella)|de nada=de nada|desculpe=perdone|com licença=con permiso",
+"Personas y familia": "o homem=hombre|a mulher=mujer|a criança=niño, niña|a mãe=madre|o pai=padre|o irmão=hermano|a irmã=hermana|o filho=hijo|a avó=abuela|o avô=abuelo|o amigo=amigo|o rapaz=chico",
+"Casa y objetos": "a casa=casa|o quarto=dormitorio|a cozinha=cocina|a casa de banho=cuarto de baño|a janela=ventana|a porta=puerta|a cadeira=silla|a mesa=mesa|a cama=cama|a chave=llave|o livro=libro",
+"Comida y bebida": "o pão=pan|a água=agua|o leite=leche|a carne=carne|o peixe=pescado|o frango=pollo|o queijo=queso|a maçã=manzana|o ovo=huevo|os legumes=verduras|o pequeno-almoço=desayuno|o jantar=cena",
+"Verbos básicos": "ser=ser|estar=estar|ter=tener|ir=ir|vir=venir|fazer=hacer|falar=hablar|comer=comer|beber=beber|morar=vivir, residir|trabalhar=trabajar|gostar de=gustar|querer=querer",
+"Números y tiempo": "um, dois, três=uno, dos, tres|quatro, cinco, seis=cuatro, cinco, seis|sete, oito, nove, dez=siete, ocho, nueve, diez|vinte e um=veintiuno|cem=cien|segunda-feira=lunes|terça-feira=martes|quarta-feira=miércoles|quinta-feira=jueves|sexta-feira=viernes|hoje=hoy|amanhã=mañana|ontem=ayer"
+},
+g: [
+["Artículos y contracciones", "Los artículos son *o, a, os, as* y *um, uma, uns, umas*. Las preposiciones *a, de, em, por* se funden siempre con el artículo.", "|o|a|os|as\na|ao|à|aos|às\nde|do|da|dos|das\nem|no|na|nos|nas\npor|pelo|pela|pelos|pelas", "Vou ao mercado.=Voy al mercado.|O livro está na mesa.=El libro está en la mesa."],
+["Presente", "Las formas de *tu* y *você* conviven. En Portugal *tu* es de confianza y *você* puede sonar brusco: con desconocidos se usa el nombre o *o senhor, a senhora*. En casi todo Brasil *você* es lo normal.", "|ser|estar|ter|falar\neu|sou|estou|tenho|falo\ntu|és|estás|tens|falas\nele/ela/você|é|está|tem|fala\nnós|somos|estamos|temos|falamos\neles/vocês|são|estão|têm|falam", "Sou espanhola.=Soy española.|Tenho dois irmãos.=Tengo dos hermanos."],
+["Gostar de", "A diferencia del español, la persona es el sujeto y la preposición *de* es obligatoria.", "", "Gosto de música.=Me gusta la música.|Eles gostam do Porto.=A ellos les gusta Oporto."],
+["Ser, estar y ficar", "Casi igual que en español, pero la ubicación de lo que no se mueve se expresa con *ser* o *ficar*.", "", "Onde fica a estação?=¿Dónde está la estación?|Estou cansada.=Estoy cansada."],
+["Lo que estás haciendo", "En Portugal, *estar a* + infinitivo. En Brasil, *estar* + gerundio.", "", "Estou a comer.=Estoy comiendo (Portugal).|Estou comendo.=Estoy comiendo (Brasil)."],
+["Posesivos con artículo", "En Portugal el posesivo lleva artículo delante: *o meu, a minha, o teu, a tua, o seu, a sua, o nosso, a nossa*. Para evitar dudas, «de él» es *dele* y «de ella» *dela*.", "", "A minha casa é pequena.=Mi casa es pequeña.|O carro dela é novo.=El coche de ella es nuevo."]
+],
+f: "Como se chama?=¿Cómo se llama?|Chamo-me Ana e sou de Espanha.=Me llamo Ana y soy de España.|Tudo bem?=¿Qué tal?|Não percebo.=No entiendo.|Pode falar mais devagar?=¿Puede hablar más despacio?|Quanto custa?=¿Cuánto cuesta?|Queria um café, se faz favor.=Quería un café, por favor.|Onde é a casa de banho?=¿Dónde está el baño?",
+e: [["Eu gosto ___ café.", "de/a/o", "gostar siempre lleva de."], ["O livro está ___ mesa.", "na/em a/da", "em + a se contrae en na."], ["Eles ___ portugueses.", "são/estão/somos", "Nacionalidad con ser: eles são."], ["Vou ___ cinema.", "ao/à/no", "a + o = ao."], ["En Portugal: «Estou ___».", "a trabalhar/trabalhar/de trabalhar", "estar a + infinitivo."], ["___ minha irmã mora em Lisboa.", "A/O/De", "El posesivo lleva artículo, y irmã es femenino."]]
+},
+A2: {
+nota: "Cuidado con confiarte: aquí empiezan los falsos amigos y la colocación del pronombre, que en Portugal va detrás del verbo.",
+examen: "CAPLE: CIPLE (A2)",
+v: {
+"Viajes y ciudad": "o comboio=tren (en Brasil, o trem)|o autocarro=autobús (en Brasil, o ônibus)|a paragem=parada|o bilhete=billete|o aeroporto=aeropuerto|a mala=maleta|a rua=calle|a praia=playa|em frente=enfrente, recto|à esquerda=a la izquierda|à direita=a la derecha",
+"Cuerpo y salud": "a cabeça=cabeza|a barriga=barriga|as costas=espalda|o joelho=rodilla|o dente=diente|a febre=fiebre|a constipação=resfriado|a farmácia=farmacia|o médico=médico|doente=enfermo|saudável=saludable",
+"Falsos amigos": "esquisito=raro|polvo=pulpo|vaso=maceta|copo=vaso|largo=ancho|apelido=apellido (en Brasil, apodo)|oficina=taller|escritório=oficina|borracha=goma|embaraçada=avergonzada, liada|salsa=perejil|cena=escena|propina=matrícula (en Brasil, soborno)",
+"Trabajo y rutina": "o emprego=empleo|o colega=compañero|o chefe=jefe|a reunião=reunión|levantar-se=levantarse|deitar-se=acostarse|almoçar=comer al mediodía|chegar=llegar|sair=salir|o fim de semana=fin de semana|as férias=vacaciones",
+"Compras y ropa": "a loja=tienda|a roupa=ropa|as calças=pantalones|a camisola=jersey|os sapatos=zapatos|o tamanho=talla|barato=barato|caro=caro|experimentar=probarse|a conta=cuenta|o troco=cambio (dinero)"
+},
+g: [
+["Pretérito perfeito", "Equivale tanto a «hablé» como a «he hablado». No busques un tiempo compuesto para el pasado reciente: *hoje comi* es «hoy he comido».", "|falar|comer|partir|ser / ir|ter|fazer\neu|falei|comi|parti|fui|tive|fiz\ntu|falaste|comeste|partiste|foste|tiveste|fizeste\nele/ela|falou|comeu|partiu|foi|teve|fez\nnós|falámos|comemos|partimos|fomos|tivemos|fizemos\neles|falaram|comeram|partiram|foram|tiveram|fizeram", "Ontem fui ao médico.=Ayer fui al médico.|Já comeste?=¿Ya has comido?"],
+["Pretérito imperfeito", "Costumbres, descripciones y cortesía. Irregulares: *ser → era*, *ter → tinha*, *vir → vinha*, *pôr → punha*.", "|falar|comer|ter\neu|falava|comia|tinha\ntu|falavas|comias|tinhas\nele/ela|falava|comia|tinha\nnós|falávamos|comíamos|tínhamos\neles|falavam|comiam|tinham", "Quando era criança, morava na aldeia.=Cuando era niña vivía en el pueblo.|Queria uma informação.=Quería una información."],
+["Colocación del pronombre", "En Portugal el pronombre va detrás, con guion: *chamo-me*. Pasa delante tras negación, pregunta con interrogativo, *que*, *já, também, sempre, todos, ainda*. En Brasil casi siempre va delante.", "", "Levanto-me às sete.=Me levanto a las siete.|Não me levanto cedo.=No me levanto temprano.|Também me lembro.=Yo también me acuerdo."],
+["Pronombres de objeto directo", "*o, a, os, as*. Tras verbo en *-r, -s, -z* cae la consonante y son *-lo, -la*. Tras sonido nasal son *-no, -na*.", "", "Compro-o amanhã.=Lo compro mañana.|Vou comprá-lo.=Voy a comprarlo.|Eles compram-no.=Ellos lo compran."],
+["Futuro próximo", "*ir* + infinitivo, sin la preposición *a*.", "", "Vou estudar logo à noite.=Voy a estudiar esta noche.|Vamos viajar em agosto.=Vamos a viajar en agosto."],
+["Comparar", "*mais … (do) que*, *menos … (do) que*, *tão … como*. Irregulares: *melhor, pior, maior, menor*.", "", "O Porto é mais pequeno do que Lisboa.=Oporto es más pequeña que Lisboa.|Ela é tão alta como eu.=Es tan alta como yo."]
+],
+f: "Dói-me a cabeça.=Me duele la cabeza.|Queria marcar uma consulta.=Quería pedir una cita médica.|A que horas parte o comboio?=¿A qué hora sale el tren?|Posso experimentar?=¿Me lo puedo probar?|A conta, por favor.=La cuenta, por favor.|Tenho saudades tuas.=Te echo de menos.|Não faz mal.=No pasa nada.",
+e: [["Ontem eu ___ peixe.", "comi/comia/como", "Acción terminada: pretérito perfeito."], ["Não ___ cedo.", "me levanto/levanto-me/levanto me", "La negación atrae el pronombre delante."], ["Amanhã vou ___ Lisboa.", "visitar/a visitar/de visitar", "ir + infinitivo sin preposición."], ["Quero o livro. Vou ___.", "comprá-lo/comprar-o/compra-lo", "Cae la -r y el pronombre pasa a -lo."], ["Un «polvo à lagareiro» es…", "pulpo/pollo/polvo de especias", "polvo es pulpo; el pollo es frango."], ["Quando ___ criança, vivia no campo.", "era/fui/sou", "Descripción en el pasado: imperfeito."]]
+},
+B1: {
+nota: "Llega el futuro de subjuntivo, vivo y cotidiano en portugués. Si dominas *quando for* y *se quiseres*, tu portugués deja de sonar traducido.",
+examen: "CAPLE: DEPLE (B1)",
+v: {
+"Opinión y debate": "na minha opinião=en mi opinión|achar=opinar, encontrar|concordar com=estar de acuerdo con|discordar de=discrepar de|a vantagem=ventaja|a desvantagem=desventaja|embora=aunque|no entanto=sin embargo|por isso=por eso|além disso=además",
+"Emociones y relaciones": "a saudade=añoranza|a alegria=alegría|zangado=enfadado|zangar-se com=enfadarse con|apaixonar-se por=enamorarse de|o namorado=novio|confiar em=confiar en|o orgulho=orgullo|aborrecido=fastidiado, aburrido|o relacionamento=relación",
+"Medios y tecnología": "a notícia=noticia|o jornal=periódico|o ecrã=pantalla (en Brasil, a tela)|o telemóvel=móvil (en Brasil, o celular)|descarregar=descargar (en Brasil, baixar)|guardar=guardar|a rede=red|a publicidade=publicidad|partilhar=compartir",
+"Vivienda y trámites": "a renda=alquiler (en Brasil, o aluguel)|o senhorio=casero|arrendar=alquilar (una casa)|o contrato=contrato|preencher=rellenar|assinar=firmar|o prazo=plazo|o pedido=solicitud|a morada=dirección (en Brasil, o endereço)|as Finanças=Hacienda"
+},
+g: [
+["Presente de subjuntivo", "Se forma desde la primera persona del presente: *faço → faça*. Aparece tras *querer que, é preciso que, talvez, embora, para que*.", "|falar|comer|ser|ter|ir\neu|fale|coma|seja|tenha|vá\ntu|fales|comas|sejas|tenhas|vás\nele/ela|fale|coma|seja|tenha|vá\nnós|falemos|comamos|sejamos|tenhamos|vamos\neles|falem|comam|sejam|tenham|vão", "Quero que venhas.=Quiero que vengas.|Talvez chova amanhã.=Quizá llueva mañana."],
+["Futuro de subjuntivo", "Obligatorio tras *se, quando, enquanto, assim que, quem* si hablas del futuro. Parte de la 3.ª persona del plural del perfeito sin *-am*: *fizeram → fizer*.", "|falar|ser / ir|ter|fazer|poder\neu|falar|for|tiver|fizer|puder\ntu|falares|fores|tiveres|fizeres|puderes\nele/ela|falar|for|tiver|fizer|puder\nnós|falarmos|formos|tivermos|fizermos|pudermos\neles|falarem|forem|tiverem|fizerem|puderem", "Quando chegares, telefona-me.=Cuando llegues, llámame.|Se puder, vou.=Si puedo, voy."],
+["Infinitivo personal", "Un infinitivo que se conjuga para dejar claro el sujeto. Terminaciones: *–, -es, –, -mos, -em*. Sustituye a muchas subordinadas tras *para, por, antes de, depois de, sem, até*.", "", "É melhor irmos agora.=Es mejor que nos vayamos ahora.|Trouxe isto para tu veres.=He traído esto para que lo veas."],
+["Pretérito perfeito composto", "*ter* + participio no es «he hecho»: indica algo que se viene repitiendo hasta hoy.", "", "Tenho trabalhado muito.=Últimamente vengo trabajando mucho.|Não a tenho visto.=Últimamente no la veo."],
+["Pluscuamperfecto", "*tinha* + participio, igual que en español «había hecho».", "", "Quando cheguei, ele já tinha saído.=Cuando llegué, él ya había salido."],
+["Condicional e imperfecto", "El condicional (*falaria*) suena formal; al hablar se usa el imperfecto en su lugar.", "", "Gostava de viver aqui.=Me gustaría vivir aquí.|Gostaria de falar com o diretor.=Me gustaría hablar con el director."]
+],
+f: "Acho que sim.=Creo que sí.|Depende.=Depende.|Tens razão.=Tienes razón.|Se quiseres, vamos juntos.=Si quieres, vamos juntos.|Estou ansiosa por te ver.=Tengo muchas ganas de verte.|Desculpa o atraso.=Perdona el retraso.|Que chatice!=¡Qué fastidio!|Fica para a próxima.=Queda para la próxima.",
+e: [["Quando ___ a Lisboa, avisa-me.", "fores/vais/vás", "Futuro tras quando: futuro de subjuntivo."], ["Se eu ___ tempo, ajudo-te.", "tiver/tenho/tenha", "Condición futura posible: futuro de subjuntivo."], ["Quero que ele ___ a verdade.", "diga/diz/disser", "querer que + presente de subjuntivo."], ["É melhor nós ___ já.", "sairmos/sair/saiamos", "Infinitivo personal con nós: -mos."], ["«Tenho dormido mal» significa…", "últimamente duermo mal/anoche dormí mal/dormiré mal", "ter + participio: hábito que llega hasta hoy."], ["___ esteja cansada, vou à festa.", "Embora/Mas/Porque", "embora + subjuntivo: aunque."]]
+},
+B2: {
+nota: "Trabaja el registro: el portugués escrito formal y el hablado se separan mucho. Lee prensa de Portugal y de Brasil para distinguir las dos normas.",
+examen: "CAPLE: DIPLE (B2)",
+v: {
+"Sociedad y política": "a sociedade=sociedad|o governo=gobierno|as eleições=elecciones|a lei=ley|o cidadão, os cidadãos=ciudadano|a igualdade=igualdad|o desafio=desafío|exigir=exigir|promover=promover|a greve=huelga|o imposto=impuesto",
+"Economía y empresa": "a empresa=empresa|o lucro=beneficio|a procura=demanda|a oferta=oferta|o consumidor=consumidor|o orçamento=presupuesto|desenvolver=desarrollar|aumentar=aumentar|diminuir=disminuir|a encomenda=pedido, encargo",
+"Medio ambiente y ciencia": "o ambiente=medio ambiente|as alterações climáticas=cambio climático|a poluição=contaminación|o lixo=basura|as energias renováveis=energías renovables|a investigação=investigación (en Brasil, a pesquisa)|a causa=causa|evitar=evitar|sustentável=sostenible|a seca=sequía"
+},
+g: [
+["Condicionales irreales", "*se* + imperfecto de subjuntivo + condicional o imperfecto. Para el pasado: *se tivesse* + participio + *teria* o *tinha* + participio.", "", "Se eu fosse rica, viajava pelo mundo.=Si fuera rica, viajaría por el mundo.|Se tivesses dito, eu teria ajudado.=Si lo hubieras dicho, habría ayudado."],
+["Imperfecto de subjuntivo", "Desde *eles* del perfeito sin *-ram* + *-sse*: *fizeram → fizesse*.", "|falar|ser / ir|ter|fazer\neu|falasse|fosse|tivesse|fizesse\ntu|falasses|fosses|tivesses|fizesses\nele/ela|falasse|fosse|tivesse|fizesse\nnós|falássemos|fôssemos|tivéssemos|fizéssemos\neles|falassem|fossem|tivessem|fizessem", "Queria que ficasses.=Quería que te quedaras."],
+["Voz pasiva y se", "*ser* + participio concordado, con *por*. También la pasiva con *se*. Algunos verbos tienen dos participios: el regular con *ter* y el corto con *ser* y *estar*.", "Verbo|Con ter|Con ser / estar\naceitar|aceitado|aceite\nentregar|entregado|entregue\npagar|pagado / pago|pago\nmorrer|morrido|morto", "O projeto foi aceite.=El proyecto fue aceptado.|Vendem-se casas.=Se venden casas."],
+["Contracción de pronombres", "Indirecto y directo se funden: *me + o = mo*, *te + o = to*, *lhe + o = lho*. En Brasil prácticamente no se usan.", "", "Ele deu-mo ontem.=Me lo dio ayer.|Já lho disse.=Ya se lo he dicho."],
+["Estilo indirecto", "Al pasar al pasado retroceden los tiempos: presente → imperfecto, perfeito → pluscuamperfecto, futuro → condicional.", "", "Ela disse que estava cansada.=Dijo que estaba cansada.|Perguntou se eu tinha visto o filme.=Preguntó si había visto la película."],
+["Relativos", "*que, quem, onde, o qual, cujo*. La preposición nunca se separa del relativo en la norma escrita.", "", "A pessoa com quem falei é médica.=La persona con quien hablé es médica.|O autor cujo livro li=El autor cuyo libro leí"]
+],
+f: "De um modo geral, concordo.=En general, estoy de acuerdo.|Gostaria de salientar que…=Me gustaría destacar que…|Venho por este meio solicitar…=Por la presente solicito…|Com os melhores cumprimentos=Atentamente|Tanto faz.=Da igual.|Não tem nada a ver.=No tiene nada que ver.|Estou farta disto.=Estoy harta de esto.",
+e: [["Se eu ___ tempo, viajava mais.", "tivesse/tiver/tinha", "Condición irreal: imperfecto de subjuntivo."], ["O trabalho já foi ___.", "entregue/entregado/entregar", "Con ser se usa el participio corto."], ["Deste-lhe o livro? – Sim, já ___ dei.", "lho/lhe/mo", "lhe + o = lho."], ["A mulher ___ filho estuda comigo.", "cujo/que/quem", "Posesión: cujo concuerda con filho."], ["Ela disse que ___ no dia seguinte.", "viria/virá/venha", "Futuro del pasado: condicional."], ["Queria que tu ___ comigo.", "viesses/venhas/vieres", "querer en pasado + imperfecto de subjuntivo."]]
+},
+C1: {
+nota: "Pule lo que te delata como hispanohablante: orden del pronombre, falsos amigos cultos y regencias verbales distintas a las del español.",
+examen: "CAPLE: DAPLE (C1)",
+v: {
+"Lenguaje académico": "a abordagem=enfoque|o âmbito=ámbito|realçar=resaltar|refutar=refutar|pressupor=presuponer|fundamentar=fundamentar|controverso=controvertido|abrangente=exhaustivo, amplio|a lacuna=laguna, vacío|doravante=en adelante",
+"Combinaciones frecuentes": "pôr em causa=poner en duda|levar a cabo=llevar a cabo|ter em conta=tener en cuenta|tomar uma decisão=tomar una decisión|dar-se conta de=darse cuenta de|fazer questão de=insistir en, empeñarse en|chegar a um consenso=llegar a un consenso|dar azo a=dar pie a",
+"Matices de carácter": "sensato=sensato|teimoso=testarudo|desenrascado=apañado, con recursos|carinhoso=cariñoso|reservado=reservado|matreiro=astuto|desleixado=descuidado|exigente=exigente|afável=afable"
+},
+g: [
+["Mesóclisis", "En futuro y condicional formales, el pronombre se inserta en medio del verbo. Es propia del registro escrito. Si hay una palabra que atrae, el pronombre va delante.", "Forma|Con pronombre\ndirei + te|dir-te-ei\nfaria + o|fá-lo-ia\ndará + lhe|dar-lhe-á", "Dir-te-ei amanhã.=Te lo diré mañana.|Não te direi nada.=No te diré nada."],
+["Futuro para suponer", "El futuro simple y el compuesto expresan conjetura o rumor, sobre todo en prensa.", "", "Será verdade?=¿Será verdad?|O ministro terá mentido.=Al parecer, el ministro mintió."],
+["Régimen verbal distinto del español", "Aprende el verbo con su preposición.", "Portugués|Español\nassistir a|ver, presenciar\nprecisar de|necesitar\nlembrar-se de|acordarse de\ngostar de|gustar\nobedecer a|obedecer\nconversar com|conversar con", "Preciso de ajuda.=Necesito ayuda.|Assisti ao concerto.=Vi el concierto."],
+["Conectores con subjuntivo", "*ainda que, mesmo que, a não ser que, desde que, contanto que, caso, por mais que*.", "", "Por mais que tente, não consigo.=Por más que lo intento, no lo consigo.|Caso precise, ligue-me.=En caso de que lo necesite, llámeme."],
+["Énfasis con é que y ser", "*é que* refuerza preguntas y afirmaciones. *ser* intercalado subraya un elemento.", "", "O que é que queres?=¿Qué quieres?|Eu quero é dormir.=Lo que yo quiero es dormir.|Ele é que sabe.=Es él quien sabe."]
+],
+f: "Não se pode negar que…=No se puede negar que…|Convém sublinhar que…=Conviene subrayar que…|Parto do princípio de que…=Parto de la base de que…|Isso está fora de questão.=Eso está descartado.|Ficar em águas de bacalhau=Quedar en nada|Fazer das tripas coração=Hacer de tripas corazón",
+e: [["Forma culta de «te diré»:", "dir-te-ei/direi-te/te direi-ei", "En futuro el pronombre va en medio."], ["Preciso ___ falar contigo.", "de/a/que", "precisar de."], ["Por mais que ___, não consigo.", "estude/estudo/estudar", "por mais que + subjuntivo."], ["«O presidente terá aceitado» indica…", "una información no confirmada/una orden/un plan seguro", "Futuro compuesto de rumor."], ["Ontem assisti ___ um concerto.", "a/em/de", "assistir a en el sentido de presenciar."]]
+},
+C2: {
+nota: "En C2 lees a Pessoa, Saramago o Clarice Lispector sin red. Fíjate en el ritmo, los arcaísmos y la ironía, y en lo que cambia entre Lisboa, Luanda y São Paulo.",
+examen: "CAPLE: DUPLE (C2)",
+v: {
+"Registro culto": "outrossim=asimismo|destarte=de este modo|conquanto=si bien|porventura=por ventura, acaso|o cerne=el meollo|inócuo=inocuo|premente=apremiante|colmatar=subsanar (una carencia)|quiçá=quizá",
+"Palabras con mucho dentro": "o desenrascanço=arte de salir del paso|a madrugada=horas antes del amanecer|o cafuné=caricia en el pelo (Brasil)|desbundar=desmelenarse|a lusofonia=mundo de habla portuguesa|o fado=fado, destino|o jeitinho=maña para resolver algo (Brasil)",
+"Modismos": "meter o pé na argola=meter la pata|matar dois coelhos de uma cajadada=matar dos pájaros de un tiro|engolir sapos=tragar quina|estar com os azeites=estar de mal humor|pagar o pato=pagar el pato|ir aos arames=ponerse hecho una furia|acertar em cheio=dar en el clavo|água mole em pedra dura tanto bate até que fura=la constancia todo lo logra"
+},
+g: [
+["Pluscuamperfecto simple", "*falara, fora, fizera*: equivale a *tinha falado*. Es literario, salvo en fórmulas fijas.", "", "Ele partira antes do amanhecer.=Había partido antes del amanecer.|Quem me dera!=¡Ojalá!|Pudera!=¡No me extraña!"],
+["Infinitivo personal compuesto", "*ter* conjugado + participio, para algo anterior a otra acción.", "", "Agradeço terem vindo.=Agradezco que hayan venido.|Apesar de termos perdido, foi bom.=Aunque perdimos, estuvo bien."],
+["Futuro de subjuntivo en fórmulas", "La repetición del verbo da el sentido de «sea como sea».", "", "Seja como for, vou.=Sea como sea, voy.|Aconteça o que acontecer=Pase lo que pase|Custe o que custar=Cueste lo que cueste"],
+["Europa y Brasil", "Más allá del léxico, cambian la sintaxis y el trato.", "Portugal|Brasil\nEstou a ler|Estou lendo\nDá-me o livro|Me dá o livro\nVi-o ontem|Vi ele ontem (coloquial)\nTu sabes|Você sabe\nHá pessoas|Tem pessoas (coloquial)", "Diz-me uma coisa.=Dime una cosa (Portugal)."],
+["Diminutivos y matiz", "*-inho* y *-zinho* no solo empequeñecen: suavizan, muestran afecto, intensifican o ironizan.", "", "Um cafezinho?=¿Un cafelito?|Chegou cedinho.=Llegó tempranito.|É um bocadinho caro.=Es un poquito caro."]
+],
+f: "Por assim dizer=Por así decirlo|Diga-se de passagem=Dicho sea de paso|Não há bela sem senão.=No hay rosa sin espinas.|Quem não arrisca não petisca.=Quien no arriesga no gana.|Deus escreve direito por linhas tortas.=Dios escribe derecho con renglones torcidos.|É de se lhe tirar o chapéu.=Es para quitarse el sombrero.",
+e: [["«Quando cheguei, ele já saíra» equivale a…", "já tinha saído/já terá saído/já saiu", "Pluscuamperfecto simple."], ["Apesar de ___ perdido, estamos contentes.", "termos/temos/tivermos", "Infinitivo personal compuesto con nós."], ["Aconteça o que ___, fico contigo.", "acontecer/acontece/acontecesse", "La segunda forma va en futuro de subjuntivo."], ["Si alguien «está com os azeites», está…", "de mal humor/muy contento/borracho", "Modismo de Portugal."], ["___ me dera viver junto ao mar!", "Quem/Que/Se", "Fórmula fija: quem me dera."]]
+}
+};
+</script>
+<script>
+// Italiano. Mismo formato que de.js
+window.D = window.D || {};
+D.it = {
+A1: {
+nota: "Se parece mucho al español, y ese es el riesgo. Cuida las consonantes dobles y los artículos: son lo primero que distingue a quien lo habla bien.",
+examen: "CILS A1, CELI Impatto (A1)",
+pron: [["c / g", "Ante e, i suenan «ch» (*cena*) y como la g inglesa de «gentle» (*gelato*). Ante a, o, u, como en español."], ["ch / gh", "Al revés que en español: *ch* es k (*chiave*) y *gh* es g suave (*spaghetti*)."], ["gli / gn", "*gli* se acerca a la ll tradicional (*famiglia*); *gn* es ñ (*bagno*)."], ["sc", "Ante e, i suena «sh» (*pesce*); en lo demás, «sk» (*scuola*)."], ["Dobles", "Se sostienen de verdad y cambian el significado: *nono* es noveno, *nonno* es abuelo."], ["z", "Es «ts» (*grazie*) o «ds» (*zero*), nunca la z española."], ["v / b", "Son dos sonidos distintos: en *v* los dientes tocan el labio (*vino*)."]],
+v: {
+"Saludos y cortesía": "ciao=hola, adiós|buongiorno=buenos días|buonasera=buenas tardes, buenas noches|buonanotte=buenas noches (al acostarse)|arrivederci=hasta la vista|per favore=por favor|grazie=gracias|prego=de nada, adelante|scusi=perdone|mi dispiace=lo siento",
+"Personas y familia": "l'uomo, gli uomini=hombre|la donna, le donne=mujer|il bambino, i bambini=niño|la madre, le madri=madre|il padre, i padri=padre|i genitori=padres|il fratello, i fratelli=hermano|la sorella, le sorelle=hermana|il figlio, i figli=hijo|il nonno, i nonni=abuelo|l'amico, gli amici=amigo",
+"Casa y objetos": "la casa, le case=casa|la camera, le camere=habitación|la cucina, le cucine=cocina|il bagno, i bagni=baño|la finestra, le finestre=ventana|la porta, le porte=puerta|il tavolo, i tavoli=mesa|la sedia, le sedie=silla|il letto, i letti=cama|la chiave, le chiavi=llave|il libro, i libri=libro",
+"Comida y bebida": "il pane=pan|l'acqua=agua|il latte=leche|la carne=carne|il pesce, i pesci=pescado|il pollo, i polli=pollo|il formaggio, i formaggi=queso|la mela, le mele=manzana|l'uovo, le uova=huevo|la verdura=verdura|la colazione=desayuno|la cena=cena",
+"Verbos básicos": "essere=ser, estar|avere=tener|andare=ir|venire=venir|fare=hacer|parlare=hablar|mangiare=comer|bere=beber|abitare=vivir, residir|lavorare=trabajar|dormire=dormir|capire=entender|volere=querer",
+"Números y tiempo": "uno, due, tre=uno, dos, tres|quattro, cinque, sei=cuatro, cinco, seis|sette, otto, nove, dieci=siete, ocho, nueve, diez|ventuno=veintiuno|cento=cien|lunedì=lunes|martedì=martes|mercoledì=miércoles|giovedì=jueves|venerdì=viernes|oggi=hoy|domani=mañana|ieri=ayer"
+},
+g: [
+["Artículos", "Dependen del sonido inicial. *lo* y *gli* van ante s + consonante, z, gn, ps, y. Ante vocal, *l'* en singular.", "|Singular|Plural|Ejemplo\nMasc.|il|i|il libro, i libri\nMasc. s+cons., z|lo|gli|lo zaino, gli zaini\nMasc. vocal|l'|gli|l'amico, gli amici\nFem.|la|le|la casa, le case\nFem. vocal|l'|le|l'isola, le isole", "Lo studente legge.=El estudiante lee."],
+["Plurales", "No hay -s: cambia la vocal final. *-o → -i*, *-a → -e*, *-e → -i*. Las palabras con acento final no cambian: *la città, le città*.", "", "il gelato, i gelati=el helado, los helados|la notte, le notti=la noche, las noches"],
+["Presente", "Tres conjugaciones: *-are, -ere, -ire*. Muchos en *-ire* intercalan *-isc-*: *capisco*. El pronombre sujeto suele omitirse.", "|essere|avere|parlare|prendere|capire\nio|sono|ho|parlo|prendo|capisco\ntu|sei|hai|parli|prendi|capisci\nlui/lei|è|ha|parla|prende|capisce\nnoi|siamo|abbiamo|parliamo|prendiamo|capiamo\nvoi|siete|avete|parlate|prendete|capite\nloro|sono|hanno|parlano|prendono|capiscono", "Abito a Seul.=Vivo en Seúl.|Capisci?=¿Entiendes?"],
+["Essere, stare y c'è", "*essere* cubre casi todo «ser» y «estar». *stare* queda para la salud y para lo que está en curso. «Hay» es *c'è* en singular y *ci sono* en plural.", "", "Sono stanca.=Estoy cansada.|Come stai?=¿Cómo estás?|Ci sono due bagni.=Hay dos baños."],
+["Preposiciones articuladas", "*a, da, di, in, su* se funden con el artículo.", "|il|lo|la|l'|i|gli|le\na|al|allo|alla|all'|ai|agli|alle\nda|dal|dallo|dalla|dall'|dai|dagli|dalle\ndi|del|dello|della|dell'|dei|degli|delle\nin|nel|nello|nella|nell'|nei|negli|nelle\nsu|sul|sullo|sulla|sull'|sui|sugli|sulle", "Vado al mercato.=Voy al mercado.|Il libro è sul tavolo.=El libro está sobre la mesa."],
+["Piacere", "Funciona como «gustar»: *mi piace* + singular o infinitivo, *mi piacciono* + plural.", "", "Mi piace il caffè.=Me gusta el café.|Mi piacciono i libri.=Me gustan los libros."]
+],
+f: "Come si chiama?=¿Cómo se llama usted?|Mi chiamo Ana e sono spagnola.=Me llamo Ana y soy española.|Come stai?=¿Cómo estás?|Non capisco.=No entiendo.|Può ripetere, per favore?=¿Puede repetir, por favor?|Quanto costa?=¿Cuánto cuesta?|Vorrei un caffè.=Quisiera un café.|Dov'è il bagno?=¿Dónde está el baño?",
+e: [["___ zaino è nuovo.", "Lo/Il/L'", "Ante z se usa lo."], ["Mi ___ gli animali.", "piacciono/piace/piaccio", "Lo que gusta es plural."], ["Loro ___ italiano.", "parlano/parlono/parliamo", "Verbos en -are: loro -ano."], ["In casa ___ due camere.", "ci sono/c'è/sono stare", "Hay + plural: ci sono."], ["Il libro è ___ tavolo.", "sul/su il/sulla", "su + il = sul."], ["El plural de «la notte» es…", "le notti/le notte/le nottes", "Los nombres en -e hacen el plural en -i."]]
+},
+A2: {
+nota: "Elegir bien entre *essere* y *avere* en el pasado es la clave de este nivel. Aprende cada verbo nuevo con su auxiliar.",
+examen: "CILS A2, CELI 1 (A2)",
+v: {
+"Viajes y ciudad": "il treno, i treni=tren|l'autobus, gli autobus=autobús|la fermata, le fermate=parada|il biglietto, i biglietti=billete|la stazione, le stazioni=estación|la valigia, le valigie=maleta|la strada, le strade=calle, carretera|la spiaggia, le spiagge=playa|sempre dritto=todo recto|a sinistra=a la izquierda|a destra=a la derecha",
+"Cuerpo y salud": "la testa=cabeza|la pancia=barriga|la schiena=espalda|il ginocchio, le ginocchia=rodilla|il dente, i denti=diente|la febbre=fiebre|il raffreddore=resfriado|la farmacia, le farmacie=farmacia|il medico, i medici=médico|malato=enfermo|sano=sano",
+"Falsos amigos": "salire=subir|guardare=mirar|burro=mantequilla|gamba=pierna|largo=ancho|topo=ratón|camino=chimenea|caldo=calor, caliente|autista=conductor|imbarazzata=avergonzada (embarazada es incinta)|tovaglia=mantel|asciugamano=toalla|officina=taller|ufficio=oficina",
+"Trabajo y rutina": "il lavoro, i lavori=trabajo|il collega, i colleghi=compañero|il capo, i capi=jefe|la riunione, le riunioni=reunión|alzarsi=levantarse|svegliarsi=despertarse|pranzare=comer al mediodía|arrivare=llegar|uscire=salir|il fine settimana=fin de semana|le vacanze=vacaciones",
+"Compras y ropa": "il negozio, i negozi=tienda|i vestiti=ropa|i pantaloni=pantalones|la camicia, le camicie=camisa|la maglia, le maglie=camiseta, jersey|la scarpa, le scarpe=zapato|la taglia, le taglie=talla|economico=barato|caro=caro|provare=probarse|il conto, i conti=cuenta"
+},
+g: [
+["Passato prossimo", "*avere* o *essere* + participio. Con *essere* van los verbos de movimiento o cambio, *essere*, *stare*, *piacere* y todos los reflexivos, y el participio concuerda con el sujeto.", "Infinitivo|Participio|Auxiliar\nparlare|parlato|avere\ncredere|creduto|avere\ndormire|dormito|avere\nandare|andato/a/i/e|essere\nessere|stato/a/i/e|essere\nfare|fatto|avere\nprendere|preso|avere\nvenire|venuto/a/i/e|essere", "Ieri ho lavorato molto.=Ayer trabajé mucho.|Maria è andata a Roma.=María fue a Roma."],
+["Imperfetto", "Descripciones, costumbres y acciones en curso. Muy regular; *essere* es la gran excepción.", "|parlare|prendere|essere|fare\nio|parlavo|prendevo|ero|facevo\ntu|parlavi|prendevi|eri|facevi\nlui/lei|parlava|prendeva|era|faceva\nnoi|parlavamo|prendevamo|eravamo|facevamo\nvoi|parlavate|prendevate|eravate|facevate\nloro|parlavano|prendevano|erano|facevano", "Da bambina abitavo al mare.=De niña vivía junto al mar.|Dormivo quando hai chiamato.=Dormía cuando llamaste."],
+["Pronombres directos e indirectos", "Van delante del verbo conjugado y pegados al infinitivo, que pierde la *-e*. Con *lo, la, li, le* el participio concuerda.", "|Directo|Indirecto\nio|mi|mi\ntu|ti|ti\nlui|lo|gli\nlei|la|le\nnoi|ci|ci\nvoi|vi|vi\nloro|li / le|gli", "Le chiavi? Le ho prese io.=¿Las llaves? Las he cogido yo.|Voglio comprarlo.=Quiero comprarlo."],
+["Posesivos", "Llevan artículo: *il mio libro, la mia casa*. Se quita con familiares en singular (*mia madre*), salvo con *loro* o si van modificados.", "", "Mio fratello vive a Milano.=Mi hermano vive en Milán.|I miei genitori sono in pensione.=Mis padres están jubilados."],
+["Verbos modales", "*dovere, potere, volere* + infinitivo sin preposición.", "|dovere|potere|volere\nio|devo|posso|voglio\ntu|devi|puoi|vuoi\nlui/lei|deve|può|vuole\nnoi|dobbiamo|possiamo|vogliamo\nvoi|dovete|potete|volete\nloro|devono|possono|vogliono", "Devo studiare.=Tengo que estudiar.|Puoi aiutarmi?=¿Puedes ayudarme?"],
+["Stare + gerundio y comparativos", "*stare* + *-ando/-endo* para lo que ocurre ahora. Se compara con *più … di* entre dos nombres y con *più … che* entre dos cualidades o acciones.", "", "Sto mangiando.=Estoy comiendo.|Roma è più grande di Firenze.=Roma es más grande que Florencia."]
+],
+f: "Ho mal di testa.=Me duele la cabeza.|Vorrei prenotare un tavolo per due.=Quisiera reservar una mesa para dos.|A che ora parte il treno?=¿A qué hora sale el tren?|Posso provarlo?=¿Puedo probármelo?|Il conto, per favore.=La cuenta, por favor.|Mi manchi.=Te echo de menos.|Che cosa hai fatto ieri?=¿Qué hiciste ayer?",
+e: [["Maria ___ andata al mare.", "è/ha/era stato", "andare lleva essere."], ["Le mele? ___ ho comprate.", "Le/Li/Gli", "mele es femenino plural: le."], ["___ fratello è medico.", "Mio/Il mio/Mia", "Familiar en singular: sin artículo."], ["Da piccolo ___ al parco ogni giorno.", "andavo/sono andato/vado", "Costumbre en el pasado: imperfetto."], ["«Burro» en italiano es…", "mantequilla/burro/tonto", "El burro es asino."], ["Milano è più cara ___ Napoli.", "di/che/come", "Entre dos nombres: di."]]
+},
+B1: {
+nota: "Con *ci*, *ne* y los pronombres dobles tu italiano gana fluidez de golpe. Repítelos en voz alta hasta que salgan sin pensar.",
+examen: "CILS Uno (B1), CELI 2 (B1)",
+v: {
+"Opinión y debate": "secondo me=en mi opinión|essere d'accordo con=estar de acuerdo con|il vantaggio, i vantaggi=ventaja|lo svantaggio, gli svantaggi=desventaja|tuttavia=sin embargo|perciò=por eso|inoltre=además|anche se=aunque|invece=en cambio|convincere=convencer",
+"Emociones y relaciones": "la gioia=alegría|arrabbiarsi con=enfadarse con|innamorarsi di=enamorarse de|il fidanzato, i fidanzati=novio|litigare=discutir, pelearse|fidarsi di=fiarse de|orgoglioso=orgulloso|deluso=decepcionado|geloso=celoso|il rapporto, i rapporti=relación",
+"Medios y tecnología": "la notizia, le notizie=noticia|il giornale, i giornali=periódico|lo schermo, gli schermi=pantalla|il cellulare, i cellulari=móvil|scaricare=descargar|salvare=guardar (datos)|la rete, le reti=red|la pubblicità=publicidad|condividere=compartir",
+"Vivienda y trámites": "l'affitto, gli affitti=alquiler|il padrone di casa=casero|affittare=alquilar|il contratto, i contratti=contrato|compilare=rellenar|firmare=firmar|la scadenza, le scadenze=vencimiento, plazo|la domanda, le domande=solicitud, pregunta|l'indirizzo, gli indirizzi=dirección|l'ufficio postale=oficina de correos"
+},
+g: [
+["Ci y ne", "*ci* sustituye un lugar o algo introducido por *a, in, su*. *ne* sustituye a *di* + algo y es obligatorio al indicar cantidad.", "", "Vai a Roma? – Sì, ci vado domani.=¿Vas a Roma? – Sí, voy mañana.|Quanti ne vuoi? – Ne voglio due.=¿Cuántos quieres? – Quiero dos."],
+["Pronombres dobles", "El indirecto cambia *-i* por *-e*. Con *gli* y *le* se forma una sola palabra: *glielo*.", "|lo|la|li|le|ne\nmi|me lo|me la|me li|me le|me ne\nti|te lo|te la|te li|te le|te ne\ngli / le|glielo|gliela|glieli|gliele|gliene\nci|ce lo|ce la|ce li|ce le|ce ne\nvi|ve lo|ve la|ve li|ve le|ve ne", "Me lo dai?=¿Me lo das?|Glielo dico domani.=Se lo digo mañana."],
+["Futuro", "En *-are* la *a* pasa a *e*: *parlerò*. También sirve para suponer.", "|parlare|essere|avere|andare\nio|parlerò|sarò|avrò|andrò\ntu|parlerai|sarai|avrai|andrai\nlui/lei|parlerà|sarà|avrà|andrà\nnoi|parleremo|saremo|avremo|andremo\nvoi|parlerete|sarete|avrete|andrete\nloro|parleranno|saranno|avranno|andranno", "Domani partiremo presto.=Mañana saldremos temprano.|Saranno le otto.=Serán las ocho."],
+["Condicional", "Misma raíz que el futuro + *-ei, -esti, -ebbe, -emmo, -este, -ebbero*. Para cortesía, deseos y consejos.", "", "Vorrei un'informazione.=Quisiera una información.|Dovresti riposare.=Deberías descansar."],
+["Congiuntivo presente", "Tras opinión, deseo, duda o necesidad. Atención: *penso che* y *credo che* lo piden, al contrario que en español.", "|parlare|prendere|essere|avere\nio/tu/lui|parli|prenda|sia|abbia\nnoi|parliamo|prendiamo|siamo|abbiamo\nvoi|parliate|prendiate|siate|abbiate\nloro|parlino|prendano|siano|abbiano", "Penso che sia vero.=Creo que es verdad.|Spero che tu stia bene.=Espero que estés bien."],
+["Relativos", "*che* sin preposición; *cui* con preposición. *chi* equivale a «quien, el que».", "", "Il libro che leggo=El libro que leo|La ragazza con cui parlo=La chica con la que hablo"]
+],
+f: "Hai ragione.=Tienes razón.|Dipende.=Depende.|Non vedo l'ora di vederti.=Tengo muchas ganas de verte.|Potrebbe dirmi dove…?=¿Podría decirme dónde…?|Scusa il ritardo.=Perdona el retraso.|Che ne dici di uscire?=¿Qué te parece si salimos?|In bocca al lupo!=¡Mucha suerte!|Me ne vado.=Me voy.",
+e: [["Credo che Marco ___ ragione.", "abbia/ha/avere", "credere che pide congiuntivo."], ["Hai dato il libro a Lucia? – Sì, ___ ho dato.", "gliel'/le l'/lo", "le + lo = glielo, con apóstrofo ante ho."], ["Quante mele vuoi? – ___ voglio tre.", "Ne/Le/Ci", "Cantidad: ne."], ["La città in ___ vivo è bella.", "cui/che/chi", "Tras preposición: cui."], ["Al tuo posto, io ___ la verità.", "direi/dico/dirò", "Consejo hipotético: condicional."], ["Vai spesso al cinema? – Sì, ___ vado ogni sabato.", "ci/ne/lo", "Lugar: ci."]]
+},
+B2: {
+nota: "La concordancia de los tiempos con el congiuntivo es el eje de B2. Escribe opiniones en pasado y revisa cada verbo.",
+examen: "CILS Due (B2), CELI 3 (B2)",
+v: {
+"Sociedad y política": "la società, le società=sociedad|il governo, i governi=gobierno|le elezioni=elecciones|la legge, le leggi=ley|il cittadino, i cittadini=ciudadano|l'uguaglianza=igualdad|la sfida, le sfide=desafío|pretendere=exigir|promuovere=promover|lo sciopero, gli scioperi=huelga|la tassa, le tasse=impuesto",
+"Economía y empresa": "l'azienda, le aziende=empresa|il fatturato=facturación|la domanda=demanda|l'offerta, le offerte=oferta|il consumatore, i consumatori=consumidor|il bilancio, i bilanci=balance, presupuesto|sviluppare=desarrollar|aumentare=aumentar|diminuire=disminuir|assumere=contratar",
+"Medio ambiente y ciencia": "l'ambiente=medio ambiente|il cambiamento climatico=cambio climático|l'inquinamento=contaminación|i rifiuti=residuos|le energie rinnovabili=energías renovables|la ricerca, le ricerche=investigación|la causa, le cause=causa|evitare=evitar|sostenibile=sostenible|la siccità=sequía"
+},
+g: [
+["Concordancia con el congiuntivo", "El tiempo depende del verbo principal y de si lo subordinado es anterior o simultáneo.", "Principal|Simultáneo|Anterior\nPenso che|sia|sia stato\nPensavo che|fosse|fosse stato", "Pensavo che fosse a casa.=Pensaba que estaba en casa.|Credo che siano partiti.=Creo que se han ido."],
+["Congiuntivo imperfetto", "Raíz + *-ssi, -ssi, -sse, -ssimo, -ste, -ssero*. Irregulares: *essere → fossi, dare → dessi, stare → stessi, fare → facessi, dire → dicessi*.", "|parlare|essere|avere\nio/tu|parlassi|fossi|avessi\nlui/lei|parlasse|fosse|avesse\nnoi|parlassimo|fossimo|avessimo\nvoi|parlaste|foste|aveste\nloro|parlassero|fossero|avessero", "Vorrei che tu venissi.=Me gustaría que vinieras."],
+["Periodo hipotético", "Tres grados: real, posible e irreal. Nunca pongas condicional detrás de *se*.", "Grado|Se…|Consecuencia\nReal|se piove|resto a casa\nPosible|se piovesse|resterei a casa\nIrreal|se avesse piovuto|sarei rimasta a casa", "Se avessi tempo, verrei.=Si tuviera tiempo, iría.|Se l'avessi saputo, sarei venuta.=Si lo hubiera sabido, habría venido."],
+["Pasiva: essere, venire, andare", "*venire* subraya el proceso y solo va en tiempos simples; *andare* + participio indica obligación. También existe *si* pasivo, que concuerda con el sujeto.", "", "Il pane viene fatto ogni giorno.=El pan se hace cada día.|Va fatto subito.=Hay que hacerlo enseguida.|Si vendono libri usati.=Se venden libros usados."],
+["Passato remoto", "Narración escrita e histórica; en el habla del sur, también cotidiano. Casi todos los irregulares siguen el patrón 1-3-3.", "|parlare|essere|avere|fare\nio|parlai|fui|ebbi|feci\ntu|parlasti|fosti|avesti|facesti\nlui/lei|parlò|fu|ebbe|fece\nnoi|parlammo|fummo|avemmo|facemmo\nvoi|parlaste|foste|aveste|faceste\nloro|parlarono|furono|ebbero|fecero", "Dante nacque a Firenze.=Dante nació en Florencia."],
+["Conectores con congiuntivo", "*benché, sebbene, affinché, purché, a meno che non, prima che, senza che*.", "", "Benché sia tardi, resto.=Aunque es tarde, me quedo.|Te lo presto, purché tu me lo renda.=Te lo presto, siempre que me lo devuelvas."]
+],
+f: "Tutto sommato, sono d'accordo.=En conjunto, estoy de acuerdo.|Vorrei sottolineare che…=Quisiera subrayar que…|In riferimento al Vostro annuncio…=En referencia a su anuncio…|Cordiali saluti=Atentamente|Non c'entra niente.=No tiene nada que ver.|Fa lo stesso.=Da igual.|Ne ho abbastanza.=Ya he tenido bastante.",
+e: [["Se ___ ricca, viaggerei sempre.", "fossi/sarei/ero", "Tras se irreal: congiuntivo, nunca condicional."], ["Pensavo che tu ___ a casa.", "fossi/sia/sei", "Principal en pasado: congiuntivo imperfetto."], ["Benché ___ freddo, esco.", "faccia/fa/farà", "benché + congiuntivo."], ["Questo lavoro ___ finito entro oggi. (debe)", "va/viene/sta", "andare + participio: obligación."], ["Se l'avessi saputo, ___ venuto.", "sarei/avrei/fossi", "venire lleva essere, en condicional pasado."], ["In Italia si ___ molti dialetti.", "parlano/parla/parlate", "si pasivo: concuerda con dialetti."]]
+},
+C1: {
+nota: "Trabaja la densidad del texto: gerundios, participios absolutos y nominalización. Y escucha acentos regionales, no solo italiano de estudio.",
+examen: "CILS Tre (C1), CELI 4 (C1)",
+v: {
+"Lenguaje académico": "l'approccio, gli approcci=enfoque|l'ambito, gli ambiti=ámbito|evidenziare=poner de relieve|confutare=refutar|presupporre=presuponer|avvalorare=respaldar|controverso=controvertido|esauriente=exhaustivo|la lacuna, le lacune=laguna, vacío|pertanto=por tanto",
+"Combinaciones frecuentes": "mettere in dubbio=poner en duda|prendere una decisione=tomar una decisión|tenere conto di=tener en cuenta|rendersi conto di=darse cuenta de|portare a termine=llevar a término|venire a sapere=enterarse|fare a meno di=prescindir de|dare per scontato=dar por hecho",
+"Matices de carácter": "testardo=testarudo|affidabile=fiable|premuroso=atento, solícito|schietto=franco|permaloso=susceptible|furbo=astuto|sbadato=despistado|altezzoso=altivo|pacato=sosegado"
+},
+g: [
+["Gerundio, participio e infinitivo", "Condensan subordinadas en la escritura. El participio absoluto concuerda con su sustantivo.", "", "Finita la cena, uscimmo.=Terminada la cena, salimos.|Avendo studiato, superò l'esame.=Como había estudiado, aprobó.|Dopo aver mangiato, riposo.=Después de comer, descanso."],
+["Futuro del pasado", "Donde el español usa condicional simple, el italiano usa condicional *compuesto*.", "", "Ha detto che sarebbe venuto.=Dijo que vendría.|Sapevo che avresti vinto.=Sabía que ganarías."],
+["Condicional de rumor", "La prensa lo emplea para lo que no está confirmado.", "", "Il ministro avrebbe rassegnato le dimissioni.=Al parecer, el ministro ha dimitido."],
+["Verbos pronominales", "Verbos con pronombres fijos y significado propio.", "Verbo|Significado|Ejemplo\nfarcela|lograrlo|Ce la faccio.\nandarsene|marcharse|Se ne va.\nprendersela|tomárselo a mal|Non prendertela.\ncavarsela|apañárselas|Me la cavo.\nmetterci|tardar|Ci metto un'ora.\nvolerci|hacer falta|Ci vuole tempo.", "Ce l'ho fatta!=¡Lo he conseguido!"],
+["Dislocación y frase hendida", "Se adelanta un elemento y se retoma con el pronombre, o se enfoca con *è … che*.", "", "Il pane lo compro io.=El pan lo compro yo.|È lui che l'ha detto.=Es él quien lo ha dicho."],
+["Congiuntivo en relativas y principales", "Tras superlativo, tras negación o para lo buscado. Solo, expresa deseo o duda.", "", "È il film più bello che abbia visto.=Es la película más bonita que he visto.|Magari fosse vero!=¡Ojalá fuera verdad!|Che sia malato?=¿Estará enfermo?"]
+],
+f: "Non si può negare che…=No se puede negar que…|È opportuno precisare che…=Conviene precisar que…|A prescindere da ciò=Con independencia de ello|È fuori discussione.=Está fuera de discusión.|Non farne una tragedia.=No hagas un drama.|Perdere il filo=Perder el hilo|Avere le mani in pasta=Estar metido en el asunto",
+e: [["Ha promesso che ___ presto.", "sarebbe tornato/tornerebbe/tornasse", "Futuro del pasado: condicional compuesto."], ["Non ti preoccupare, me la ___.", "cavo/faccio/metto", "cavarsela: apañárselas."], ["___ la lezione, gli studenti uscirono.", "Finita/Finito/Finendo", "El participio concuerda con lezione."], ["È la città più bella che io ___ visitato.", "abbia/ho/avrò", "Relativa tras superlativo: congiuntivo."], ["Per arrivare ___ due ore.", "ci vogliono/ci vuole/ci mettono", "volerci concuerda con due ore."]]
+},
+C2: {
+nota: "En C2 importa el gusto: el ritmo de Calvino, la oralidad de Ferrante, el italiano burocrático y su parodia. Imita estilos distintos sobre el mismo tema.",
+examen: "CILS Quattro (C2), CELI 5 (C2)",
+v: {
+"Registro culto": "altresì=asimismo|qualora=en caso de que|laddove=allí donde, mientras que|ancorché=aunque, si bien|il nocciolo=el meollo|ineccepibile=irreprochable|desumere=deducir|suffragare=avalar|precipuo=principal",
+"Palabras difíciles de traducir": "la sprezzatura=elegancia sin esfuerzo aparente|il campanilismo=apego al propio pueblo|il menefreghismo=pasotismo|l'abbiocco=modorra tras comer|la dietrologia=búsqueda de motivos ocultos|meriggiare=descansar a la sombra al mediodía|struggente=desgarrador y tierno",
+"Modismos": "fare una gaffe=meter la pata|prendere due piccioni con una fava=matar dos pájaros de un tiro|menare il can per l'aia=marear la perdiz|avere la coda di paglia=tener la conciencia intranquila|cercare il pelo nell'uovo=buscarle tres pies al gato|cadere dalle nuvole=quedarse atónito|non avere peli sulla lingua=no tener pelos en la lengua|rompere il ghiaccio=romper el hielo"
+},
+g: [
+["Trapassato remoto", "*ebbi* o *fui* + participio. Solo literario, tras *dopo che, appena, quando*, con passato remoto en la principal.", "", "Dopo che ebbe parlato, tacque.=Después de haber hablado, calló.|Appena fu uscito, piovve.=Apenas hubo salido, llovió."],
+["Inversión condicional", "En lengua culta se omite *se* y abre la frase el congiuntivo.", "", "Dovesse piovere, resteremmo a casa.=Si lloviera, nos quedaríamos en casa.|Fossi in te, accetterei.=Yo en tu lugar aceptaría."],
+["Conectores cultos", "*qualora* y *ove* (en caso de que), *nonché* (así como), *giacché* (puesto que), *quand'anche* (aun cuando), *fermo restando che* (sin perjuicio de que).", "", "Qualora fosse necessario, La contatteremo.=En caso de ser necesario, le contactaremos."],
+["Registros", "La misma idea cambia de forma según el contexto.", "Coloquial|Neutro|Formal\nNon c'entra|Non riguarda il tema|Esula dall'argomento\nSoldi|Denaro|Importo\nFare vedere|Mostrare|Esibire\nPer|Per|Al fine di", "Si prega di esibire il documento.=Se ruega mostrar el documento."],
+["Alteración de sustantivos", "*-ino, -etto* (pequeño, afecto), *-one* (grande), *-accio* (malo), *-uccio* (cariño o poca cosa). Ojo a los falsos: *mattone* no es una mañana grande sino un ladrillo, *bottone* es un botón.", "", "una giornataccia=un día horrible|un librone=un tocho|un filmetto=una película sin más"]
+],
+f: "Per così dire=Por así decirlo|Sia detto per inciso=Dicho sea de paso|Tanto vale…=Para eso, mejor…|Non tutto il male viene per nuocere.=No hay mal que por bien no venga.|Chi non risica non rosica.=Quien no arriesga no gana.|Tra il dire e il fare c'è di mezzo il mare.=Del dicho al hecho hay mucho trecho.",
+e: [["___ in te, non lo farei.", "Fossi/Sarei/Ero", "Inversión condicional con congiuntivo."], ["Dopo che ___ cenato, uscì.", "ebbe/fu/avrebbe", "Trapassato remoto de cenare, con avere."], ["Quien «ha la coda di paglia»…", "se siente culpable/es muy valiente/duerme mucho", "Reacciona a la defensiva porque algo le remuerde."], ["___ avesse bisogno di aiuto, ci chiami.", "Qualora/Giacché/Nonché", "En caso de que: qualora + congiuntivo."], ["Un «librone» es un libro…", "muy gordo/muy malo/pequeño", "-one es aumentativo."]]
+}
+};
+</script>
+
+<script>{
+const $=i=>document.getElementById(i),D=window.D;
+const L={de:['Alemán','aleman','de-DE'],pt:['Portugués','portugues','pt-PT'],it:['Italiano','italiano','it-IT']};
+const N={
+A1:['Acceso',['Entiendes palabras y frases muy sencillas si te hablan despacio.','Reconoces carteles, formularios y mensajes cortos.','Te presentas, pides cosas y contestas a preguntas sobre ti.','Rellenas tus datos y escribes una nota breve.']],
+A2:['Plataforma',['Captas la idea de avisos y charlas sobre temas cotidianos.','Encuentras información en horarios, menús y cartas sencillas.','Te desenvuelves en compras, viajes y rutinas, y cuentas qué hiciste.','Escribes mensajes y descripciones cortas enlazando ideas básicas.']],
+B1:['Umbral',['Sigues lo principal de una conversación clara y de noticias pausadas.','Lees textos corrientes sobre trabajo, ocio y experiencias.','Viajas sin apuros, das tu opinión y narras historias.','Redactas textos coherentes sobre temas que conoces.']],
+B2:['Avanzado',['Entiendes debates, películas y charlas largas en lengua estándar.','Lees artículos y narrativa actual con soltura.','Conversas con nativos sin esfuerzo mutuo y defiendes tu postura.','Escribes informes y textos argumentados con detalle.']],
+C1:['Dominio operativo',['Comprendes discursos extensos aunque no estén bien estructurados.','Aprecias el estilo en textos largos, literarios o técnicos.','Te expresas con fluidez y eliges el registro adecuado.','Construyes textos complejos, claros y bien organizados.']],
+C2:['Maestría',['Entiendes cualquier acento y ritmo tras un breve ajuste.','Lees prácticamente todo, con sus dobles sentidos.','Matizas con precisión y usas modismos con naturalidad.','Resumes, reseñas y escribes con estilo propio.']]};
+const S={guia:'Guía',pronunciacion:'Pronunciación',vocabulario:'Vocabulario',gramatica:'Gramática',frases:'Frases',ejercicios:'Ejercicios',mias:'Mis palabras'},T=['vocabulario','gramatica','frases','ejercicios'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),md=s=>esc(s).replace(/\*([^*]+)\*/g,'<b>$1</b>');
+const prs=s=>s.split('|').map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)]});
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let l='de',n='A1',s='guia',hide=false,tmr,quiz=[],kind='g',col=null,busy=false;
+let st=get('archivador',{}),pend=get('archivador-pend',{});
+const say=t=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(tmr);tmr=setTimeout(()=>$('msg').hidden=true,3500)};
+// Guardado: siempre en el navegador; además en la cuenta cuando está disponible
+const save=(id,v)=>{if(v)st[id]=v;else delete st[id];pend[id]=v||0;put('archivador',st);put('archivador-pend',pend);flush()};
+async function flush(){const c=col;if(!c||busy)return;busy=true;try{let k;while(c===col&&(k=Object.keys(pend)[0])){info('Guardando…');const v=pend[k];if(v)await c.set(k,v);else await c.del(k);if(c===col&&JSON.stringify(pend[k])===JSON.stringify(v)){delete pend[k];put('archivador-pend',pend)}}if(c===col)info('Guardado en tu cuenta')}catch(e){if(c===col)info(e.code==='permission-denied'?'Firebase no da permiso: publica las reglas de firestore.rules':'No se ha podido guardar. Se reintentará.')}if(c===col)busy=false}
+addEventListener('online',flush);
+// Cuenta: con sesión de Google se guarda en Firestore, en users/{uid}/idiomas. Estos datos son públicos por diseño; protegen las reglas de firestore.rules
+const FB={apiKey:'AIzaSyADP-yJh_5_neFWsuk6T-MTDAgVE8GqwtY',authDomain:'habito-de-lectura-213.firebaseapp.com',projectId:'habito-de-lectura-213',storageBucket:'habito-de-lectura-213.firebasestorage.app',messagingSenderId:'77773906583',appId:'1:77773906583:web:14ae1cf681746a9efdffd2'},FBV='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
+const info=t=>$('sync').textContent=t;
+const ERR={'auth/popup-blocked':'El navegador ha bloqueado la ventana de Google. Permítela y vuelve a probar.','auth/unauthorized-domain':'Falta autorizar esta dirección en Firebase: Authentication, Configuración, Dominios autorizados.','auth/network-request-failed':'Sin conexión. Vuelve a probar.','auth/popup-closed-by-user':'','auth/cancelled-popup-request':''};
+const repaint=()=>{if($('q').value)return marks();nav();if(s==='mias')list();else marks()};
+async function sync(){const b=$('cuenta');let A,U,F;
+try{[A,U,F]=await Promise.all(['app','auth','firestore'].map(x=>import(FBV+x+'.js')))}catch{return info('Sin conexión: se guarda en este navegador')}
+const app=A.initializeApp(FB),auth=U.getAuth(app),db=F.getFirestore(app);auth.languageCode='es';let off=null;
+U.onAuthStateChanged(auth,u=>{off?.();off=null;col=null;busy=false;b.disabled=false;
+if(!u){b.textContent='Entrar con Google';b.title='';return info('Guardado solo en este navegador')}
+b.textContent='Salir';b.title=u.email||'';info('Conectando…');
+const o=get('archivador-uid',null);if(o&&o!==u.uid){st={};pend={};put('archivador',st);put('archivador-pend',pend);repaint()}put('archivador-uid',u.uid);
+const c=F.collection(db,'users',u.uid,'idiomas');col={set:(k,v)=>F.setDoc(F.doc(c,k),v),del:k=>F.deleteDoc(F.doc(c,k))};
+off=F.onSnapshot(c,q=>{if(q.metadata.fromCache)return;const x={};q.docs.forEach(d=>x[d.id]=d.data());for(const k in pend)if(pend[k])x[k]=pend[k];else delete x[k];st=x;put('archivador',st);repaint();if(!Object.keys(pend).length)info('Guardado en tu cuenta')},e=>info(e.code==='permission-denied'?'Firebase no da permiso: publica las reglas de firestore.rules':'No se puede leer tu cuenta. Vuelve a cargar la página.'));flush()});
+b.onclick=async()=>{if(auth.currentUser){if(Object.keys(pend).length&&!b.dataset.ok){b.dataset.ok=1;setTimeout(()=>delete b.dataset.ok,5000);return info('Aún se está guardando. Pulsa Salir otra vez para salir igualmente.')}return U.signOut(auth)}
+try{await U.signInWithPopup(auth,new U.GoogleAuthProvider())}catch(e){const t=ERR[e.code]??'No se ha podido entrar. Vuelve a probar.';if(t)say(t)}}}
+const dk=(a=l,b=n,c=s)=>`s-${a}-${b}-${c}`,cnt=(a,b)=>T.filter(c=>st[dk(a,b,c)]).length;
+const url=(a,b,c)=>`#${L[a][1]}-${b.toLowerCase()}-${c}`;
+const mine=()=>Object.entries(st).filter(([k,v])=>k[0]==='w'&&v.l===l).sort((a,b)=>b[1].t-a[1].t);
+const has=(w,g=l)=>Object.keys(st).find(k=>k[0]==='w'&&st[k].l===g&&st[k].w===w);
+function speak(t,g=l){const y=window.speechSynthesis;if(!y||!window.SpeechSynthesisUtterance)return say('Este dispositivo no puede leer en voz alta.');
+const vs=y.getVoices(),c=L[g][2],v=vs.find(v=>v.lang.replace('_','-')===c)||vs.find(v=>v.lang.startsWith(g));if(vs.length&&!v)return say('No tienes instalada una voz en '+L[g][0].toLowerCase()+'.');
+y.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').replace(/ \/ /g,', ').replace(/…/g,''));u.lang=c;if(v)u.voice=v;u.rate=.88;y.speak(u)}
+const word=([w,t],g=l)=>`<div class="w"><button class="say" lang="${g}" data-say="${esc(w)}" data-g="${g}">${esc(w)}</button><span class="tr">${esc(t)}</span><button class="add${has(w,g)?' in':''}" data-add="${esc(w)}" data-t="${esc(t)}" data-g="${g}" aria-label="Guardar ${esc(w)} en Mis palabras">${has(w,g)?'✓':'+'}</button></div>`;
+const sent=([w,t])=>`<li><button lang="${l}" data-say="${esc(w)}">${esc(w)}</button><span>${esc(t)}</span></li>`;
+const table=t=>{if(!t)return'';const[h,...r]=t.split('\n').map(x=>x.split('|'));return`<div class="scroll"><table><thead><tr>${h.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`};
+const nav=()=>{
+$('langs').innerHTML=Object.keys(L).map(k=>`<a href="${url(k,n,s==='pronunciacion'&&n!=='A1'?'guia':s)}"${k===l?' aria-current="page"':''}>${L[k][0]}</a>`).join('');
+$('levels').innerHTML=Object.keys(N).map(k=>`<a href="${url(l,k,s==='pronunciacion'?'guia':s)}"${k===n?' aria-current="page"':''} aria-label="${k}, ${cnt(l,k)} de 4 apartados estudiados">${k}<small>${cnt(l,k)} de 4</small></a>`).join('');
+$('secs').innerHTML=Object.keys(S).filter(k=>k!=='pronunciacion'||n==='A1').map(k=>`<a href="${url(l,n,k)}"${k===s?' aria-current="page"':''}>${S[k]}${st[dk(l,n,k)]?' ✓':''}</a>`).join('')};
+const marks=()=>{const b=$('done');if(b){const on=!!st[dk()];b.classList.toggle('on',on);b.textContent=on?'Estudiado ✓':'Marcar como estudiado';b.setAttribute('aria-pressed',on)}
+document.querySelectorAll('[data-add]').forEach(b=>{const i=!!has(b.dataset.add,b.dataset.g);b.classList.toggle('in',i);b.textContent=i?'✓':'+'})};
+const foot=()=>{const o=Object.keys(S).filter(k=>(k!=='pronunciacion'||n==='A1')&&k!=='mias'),i=o.indexOf(s),lv=Object.keys(N),j=lv.indexOf(n);
+const nx=i<o.length-1?[url(l,n,o[i+1]),S[o[i+1]]]:lv[j+1]?[url(l,lv[j+1],'guia'),'Nivel '+lv[j+1]]:null;
+return`<div class="foot">${T.includes(s)?'<button class="btn" id="done"></button>':'<span></span>'}${nx?`<a class="btn" href="${nx[0]}">${nx[1]} →</a>`:''}</div>`};
+const words=(a=l,b=n)=>Object.values(D[a][b].v).flatMap(prs);
+function make(){const x=D[l][n];if(kind==='g')quiz=mix(x.e).map(([q,o,w])=>{o=o.split('/');return{q,r:o[0],o:mix(o),w}});
+else{const all=words();quiz=mix(all).slice(0,10).map(([w,t])=>({q:w,say:1,r:t,o:mix([t,...mix([...new Set(all.map(y=>y[1]))].filter(y=>y!==t)).slice(0,2)]),w:''}))}}
+function drawQuiz(){const a=quiz.filter(q=>q.a!=null),ok=a.filter(q=>q.a===q.r).length,b=st[`q-${l}-${n}-${kind}`];
+$('quiz').innerHTML=`<p aria-live="polite"><b>${ok} de ${quiz.length} aciertos</b>${b?`. Tu mejor marca: ${b.p} %`:''}</p><ol class="quiz">${quiz.map((q,i)=>`<li><b lang="${l}">${esc(q.q)}</b><div class="o">${q.o.map((o,j)=>`<button data-i="${i}" data-j="${j}"${q.a!=null?' disabled':''} class="${q.a!=null?(o===q.r?'ok':o===q.a?'no':''):''}">${esc(o)}</button>`).join('')}</div>${q.a!=null&&(q.w||q.a!==q.r)?`<p class="why">${q.a===q.r?'Correcto. ':'La respuesta es «'+esc(q.r)+'». '}${md(q.w)}</p>`:''}</li>`).join('')}</ol><button class="btn" id="again">Repetir con otro orden</button>`}
+function list(){const m=mine();$('mine').innerHTML=m.length?m.map(([k,v])=>`<div class="w"><button class="say" lang="${l}" data-say="${esc(v.w)}">${esc(v.w)}</button><span class="tr">${esc(v.e)}</span><button class="add" data-del="${esc(k)}" aria-label="Quitar ${esc(v.w)}">×</button></div>`).join(''):`<p class="sm">Aún no hay palabras en ${L[l][0].toLowerCase()}. Escribe una arriba o pulsa + junto a cualquier palabra del vocabulario.</p>`}
+const tog=()=>`<button class="btn${hide?' on':''}" id="hide" aria-pressed="${hide}">${hide?'Mostrar el español':'Ocultar el español'}</button>`;
+function draw(){const x=D[l][n],B=$('body');$('tt').textContent=`${L[l][0]} ${n}`;$('ts').textContent=N[n][0];nav();B.className=hide?'hide':'';
+if(s==='guia')B.innerHTML=`<p class="note">${md(x.nota)}</p><h3>Al terminar ${n}</h3><div class="can">${['Escuchar','Leer','Hablar','Escribir'].map((k,i)=>`<div><b>${k}</b><p>${N[n][1][i]}</p></div>`).join('')}</div><dl><div><dt>Contenido</dt><dd>${words().length} palabras, ${x.g.length} temas de gramática, ${prs(x.f).length} frases y ${x.e.length} ejercicios</dd></div><div><dt>Examen oficial</dt><dd>${esc(x.examen)}</dd></div></dl>${l==='pt'&&n==='A1'?'<p class="sm">Este archivador sigue el portugués de Portugal y señala las diferencias con Brasil.</p>':''}`;
+if(s==='pronunciacion')B.innerHTML=`<dl>${x.pron.map(p=>`<div><dt>${esc(p[0])}</dt><dd>${md(p[1])}</dd></div>`).join('')}</dl>`;
+if(s==='vocabulario')B.innerHTML=`<div class="bar">${tog()}<span class="sm">Toca una palabra para oírla. Con + la guardas.</span></div><div class="voc">${Object.entries(x.v).map(([k,v])=>`<section class="grp"><h3>${k}</h3>${prs(v).map(p=>word(p)).join('')}</section>`).join('')}</div>`;
+if(s==='gramatica')B.innerHTML=x.g.map(g=>`<article><h3>${esc(g[0])}</h3><p>${md(g[1])}</p>${table(g[2])}<ul class="ex">${prs(g[3]).map(sent).join('')}</ul></article>`).join('');
+if(s==='frases')B.innerHTML=`<ul class="ex frs">${prs(x.f).map(sent).join('')}</ul>`;
+if(s==='ejercicios'){B.innerHTML=`<div class="bar"><button class="btn${kind==='g'?' on':''}" data-kind="g">Gramática y uso</button><button class="btn${kind==='v'?' on':''}" data-kind="v">Test de vocabulario</button></div><div id="quiz"></div>`;make();drawQuiz()}
+if(s==='mias'){B.innerHTML=`<p>Tu lista de ${L[l][0].toLowerCase()}, común a todos los niveles.</p><form id="f"><label for="nw">Palabra<input id="nw" required maxlength="120" autocomplete="off" autocapitalize="off"></label><label for="ne">Significado<input id="ne" required maxlength="160" autocomplete="off"></label><button class="btn on">Añadir</button></form><div class="bar">${tog()}</div><div id="mine"></div>`;list();return}
+B.insertAdjacentHTML('beforeend',foot());marks()}
+const flat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function search(){const q=flat($('q').value.trim());if(q.length<2)return draw();
+const r=[];for(const a in L)for(const b in N)for(const p of[...words(a,b),...prs(D[a][b].f)])if(flat(p.join(' ')).includes(q))r.push([a,b,p]);
+$('tt').textContent='Resultados';$('ts').textContent=r.length+(r.length===1?' coincidencia':' coincidencias')+(r.length>60?', se muestran 60':'');$('secs').innerHTML='';$('body').className='';let last='';
+$('body').innerHTML=r.slice(0,60).map(([a,b,p])=>{const h=L[a][0]+' '+b,o=h!==last?`<h3 style="margin:22px 0 6px"><a href="${url(a,b,'vocabulario')}">${h}</a></h3>`:'';last=h;return o+word(p,a)}).join('')||'<p>No hay nada con ese texto. Prueba en español o con menos letras.</p>'}
+function route(first){const m=location.hash.slice(1).split('-'),a=Object.keys(L).find(k=>L[k][1]===m[0]),b=(m[1]||'').toUpperCase();
+if(a&&N[b]&&S[m[2]]){l=a;n=b;s=m[2]}else if(first){const o=get('archivador-sitio',null);if(o&&L[o[0]]&&N[o[1]]&&S[o[2]])[l,n,s]=o}
+if(s==='pronunciacion'&&n!=='A1')s='guia';put('archivador-sitio',[l,n,s]);$('q').value='';draw();
+if(!first){const p=document.querySelector('.folder');if(p.getBoundingClientRect().top<0)p.scrollIntoView()}
+const c=$('secs').querySelector('[aria-current]');if(c)$('secs').scrollLeft=c.offsetLeft-$('secs').offsetLeft-20}
+addEventListener('hashchange',()=>route());$('q').addEventListener('input',search);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash&&$('q').value){e.preventDefault();return route()}
+const tr=e.target.closest('.hide .tr');if(tr)return tr.classList.toggle('see');
+const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.say)speak(d.say,d.g||l);
+else if(d.add){const k=has(d.add,d.g);save(k||'w-'+Date.now(),k?null:{l:d.g,w:d.add,e:d.t,t:Date.now()});marks()}
+else if(d.del){const v=st[d.del];save(d.del,null);list();say('«'+v.w+'» quitada')}
+else if(d.kind){kind=d.kind;draw()}
+else if(d.i){const q=quiz[d.i];q.a=q.o[d.j];drawQuiz();if(quiz.every(q=>q.a!=null)){const p=Math.round(100*quiz.filter(q=>q.a===q.r).length/quiz.length),k=`q-${l}-${n}-${kind}`;if(!st[k]||st[k].p<p){save(k,{p});drawQuiz()}say('Has acertado el '+p+' %')}}
+else if(b.id==='again'){make();drawQuiz();$('quiz').scrollIntoView({block:'nearest'})}
+else if(b.id==='hide'){hide=!hide;$('body').className=hide?'hide':'';b.classList.toggle('on',hide);b.setAttribute('aria-pressed',hide);b.textContent=hide?'Mostrar el español':'Ocultar el español';document.querySelectorAll('.see').forEach(x=>x.classList.remove('see'))}
+else if(b.id==='done'){save(dk(),st[dk()]?null:{ok:1});nav();marks()}});
+document.addEventListener('submit',e=>{e.preventDefault();const w=$('nw').value.trim(),t=$('ne').value.trim();if(!w||!t)return;if(has(w))return say('Esa palabra ya está en tu lista.');save('w-'+Date.now(),{l,w,e:t,t:Date.now()});$('nw').value=$('ne').value='';$('nw').focus();list()});
+route(true);sync();
+}</script></body></html>
